@@ -4,7 +4,7 @@
   "description": "Save recipe videos & bake on time",
   "main": "main.js",
   "scripts": {
-    "build:win": "electron-builder --win nsis"
+    "build:win": "electron-builder --win nsis --publish never"
   },
   "build": {
     "appId": "com.whisked.bakingapp",
