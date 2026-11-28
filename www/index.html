@@ -243,6 +243,121 @@
   else init();
 })();
 </script>
+      <script>
+(function () {
+  const $ = (id) => document.getElementById(id), KEY = 'whisked_grocery_v1';
+  const BOX = 'background-color:var(--bg-color);border-color:var(--border-color)';
+  let g = { items: [], remindAt: null };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.items)) g = s; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(g)); } catch (e) {} };
+  const left = () => g.items.filter((x) => !x.done);
+
+  function build() {
+    const card = document.createElement('div');
+    card.className = 'whisk-card rounded-3xl p-5 space-y-3';
+    card.innerHTML = `
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold flex items-center gap-2"><i class="fa-solid fa-cart-shopping" style="color:var(--primary-color)"></i> Grocery List</h2>
+          <p id="gSub" class="text-xs opacity-70 font-semibold"></p>
+        </div>
+        <button type="button" onclick="gClear()" class="px-3 py-1.5 rounded-full border text-xs font-extrabold" style="${BOX}">Clear checked</button>
+      </div>
+      <div class="flex gap-2">
+        <input id="gIn" placeholder="e.g. Butter, 2 lemons" class="flex-1 px-3.5 py-2 rounded-2xl border text-sm font-semibold focus:outline-none" style="${BOX}"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();gAdd()}" />
+        <button type="button" onclick="gAdd()" class="px-4 py-2 rounded-2xl text-xs font-extrabold text-white brand-gradient"><i class="fa-solid fa-plus"></i></button>
+      </div>
+      <div class="flex gap-2">
+        <select id="gRecipe" class="flex-1 min-w-0 px-3 py-2 rounded-2xl border text-xs font-semibold focus:outline-none" style="${BOX}"></select>
+        <button type="button" onclick="gImport()" class="px-3 py-2 rounded-2xl border text-xs font-extrabold shrink-0" style="${BOX}">Add ingredients</button>
+      </div>
+      <div id="gList" class="space-y-1.5 max-h-64 overflow-y-auto"></div>
+      <div class="pt-2 border-t space-y-2" style="border-color:var(--border-color)">
+        <p class="text-xs font-extrabold opacity-75">Shopping reminder</p>
+        <div class="flex gap-2">
+          <input type="datetime-local" id="gWhen" class="flex-1 min-w-0 px-3 py-2 rounded-2xl border text-xs font-bold focus:outline-none" style="${BOX}" />
+          <button type="button" onclick="gRemind()" class="px-3.5 py-2 rounded-2xl text-xs font-extrabold text-white brand-gradient shrink-0"><i class="fa-solid fa-bell mr-1"></i> Remind me</button>
+        </div>
+        <p id="gRemSt" class="text-[11px] font-bold opacity-70"></p>
+      </div>`;
+    document.querySelector('aside').appendChild(card);
+    const d = new Date(Date.now() + 2 * 36e5), p = (n) => String(n).padStart(2, '0');
+    $('gWhen').value = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:00`;
+  }
+
+  function gOpts() {
+    const s = $('gRecipe'); if (!s) return;
+    const v = s.value;
+    s.innerHTML = '<option value="">Pick a saved recipe…</option>' +
+      recipes.map((r) => `<option value="${r.id}">${escapeHtml(r.title)}</option>`).join('');
+    s.value = v;
+  }
+
+  function render() {
+    $('gSub').textContent = g.items.length ? `${left().length} of ${g.items.length} left to get` : 'Nothing to buy yet';
+    $('gList').innerHTML = g.items.length ? g.items.map((x, i) => `
+      <div class="flex items-center gap-2 px-3 py-2 rounded-xl border text-sm font-semibold" style="${BOX}">
+        <div onclick="gTog(${i})" class="cursor-pointer flex items-center gap-2.5 flex-1 min-w-0 select-none">
+          <span class="w-5 h-5 rounded-md flex items-center justify-center text-white text-xs shrink-0"
+            style="${x.done ? 'background:linear-gradient(135deg,var(--primary-color),var(--secondary-color))' : 'border:1.5px solid var(--border-color)'}">${x.done ? '<i class="fa-solid fa-check"></i>' : ''}</span>
+          <span class="${x.done ? 'line-through opacity-50' : ''}">${escapeHtml(x.t)}</span>
+        </div>
+        <button onclick="gDel(${i})" class="w-6 h-6 rounded-lg text-rose-500 hover:bg-rose-50 shrink-0"><i class="fa-solid fa-xmark text-[10px]"></i></button>
+      </div>`).join('') : '<p class="text-xs opacity-65 italic text-center py-2">Add items above, or pull in a recipe\'s ingredients.</p>';
+    $('gRemSt').innerHTML = g.remindAt
+      ? '🔔 Reminder set for ' + new Date(g.remindAt).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) +
+        ' <button type="button" onclick="gCancel()" class="underline ml-1">Cancel</button>'
+      : 'No reminder set.';
+    gOpts();
+  }
+
+  window.gAdd = () => { const el = $('gIn'), t = el.value.trim(); if (!t) return; g.items.push({ t, done: false }); el.value = ''; save(); render(); el.focus(); };
+  window.gTog = (i) => { g.items[i].done = !g.items[i].done; save(); render(); };
+  window.gDel = (i) => { g.items.splice(i, 1); save(); render(); };
+  window.gClear = () => { g.items = g.items.filter((x) => !x.done); save(); render(); };
+  window.gImport = () => {
+    const r = recipes.find((x) => x.id === $('gRecipe').value);
+    if (!r) { showToast('Pick a recipe first'); return; }
+    const names = (r.ingredients || (r.notes || '').split('\n').filter(Boolean).map((t) => ({ t }))).map((x) => x.t);
+    let n = 0;
+    names.forEach((t) => { if (!g.items.some((i) => i.t.toLowerCase() === t.toLowerCase())) { g.items.push({ t, done: false }); n++; } });
+    save(); render();
+    showToast(n ? `🛒 Added ${n} item${n > 1 ? 's' : ''}` : 'Nothing new to add');
+  };
+  window.gRemind = () => {
+    const v = $('gWhen').value;
+    if (!v) { showToast('Pick a date and time first'); return; }
+    const t = new Date(v).getTime();
+    if (!(t > Date.now())) { showToast('Pick a time in the future'); return; }
+    g.remindAt = t; save(); render();
+    showToast('🔔 Shopping reminder set!');
+    if ('Notification' in window && Notification.permission === 'default') requestNotifPermission();
+  };
+  window.gCancel = () => { g.remindAt = null; save(); render(); };
+
+  function check() {
+    if (!g.remindAt || Date.now() < g.remindAt) return;
+    const l = left().map((x) => x.t);
+    const body = l.length ? `${l.length} to get: ` + l.slice(0, 5).join(', ') + (l.length > 5 ? '…' : '') : 'Your list is all checked off!';
+    g.remindAt = null; save(); render();
+    ringingTimerIds.add('grocery');
+    isRinging = true;
+    $('ringingBannerTitle').textContent = '🛒 Time to go grocery shopping';
+    $('ringingBannerSub').textContent = body;
+    $('ringingBanner').classList.remove('hidden');
+    startWhiskAlarmLoop();
+    sendSystemNotification('🛒 Whisked: grocery time', body);
+  }
+
+  const oldRender = window.renderRecipes;
+  window.renderRecipes = function () { oldRender.apply(this, arguments); gOpts(); };
+
+  function init() { build(); render(); check(); setInterval(check, 15000); document.addEventListener('visibilitychange', check); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
     }
 
     body {
