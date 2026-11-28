@@ -3,61 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Whisked — Save Recipe Videos & Bake on Time</title>
+  <title>Whisked — Save Recipe Videos & Bake On Time</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Quicksand & Pacifico for a cute, cozy baking aesthetic -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Font Awesome for clean icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Quicksand', 'sans-serif'],
-            display: ['Pacifico', 'cursive'],
-          },
-          colors: {
-            themeBg: 'var(--bg-color)',
-            themeCard: 'var(--card-color)',
-            themePrimary: 'var(--primary-color)',
-            themeSecondary: 'var(--secondary-color)',
-            themeText: 'var(--text-color)',
-            themeSoft: 'var(--soft-tint)',
-            themeBorder: 'var(--border-color)',
-          },
-          boxShadow: {
-            'soft': '0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04)',
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Quicksand & Nunito -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --primary-color: #D81B60;
-      --secondary-color: #8E24AA;
-      --bg-color: #FFF5F8;
-      --card-color: #FFFFFF;
-      --text-color: #4A2C40;
-      --soft-tint: #FCE4EC;
-      --border-color: #F8BBD0;
+      --primary-color: #ec4899;
+      --secondary-color: #9333ea;
+      --bg-color: #fdf2f8;
+      --card-color: #ffffff;
+      --text-color: #4a1d3f;
+      --border-color: #fbcfe8;
     }
 
     body {
+      font-family: 'Nunito', sans-serif;
       background-color: var(--bg-color);
-      background-image: 
-        radial-gradient(at 10% 10%, color-mix(in srgb, var(--secondary-color) 14%, transparent) 0px, transparent 50%),
-        radial-gradient(at 90% 15%, color-mix(in srgb, var(--primary-color) 15%, transparent) 0px, transparent 50%),
-        radial-gradient(at 50% 90%, color-mix(in srgb, var(--secondary-color) 10%, transparent) 0px, transparent 55%);
       color: var(--text-color);
-      min-height: 100vh;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Quicksand', sans-serif;
     }
 
     .brand-gradient {
@@ -70,1656 +42,683 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .theme-surface {
+    .whisk-card {
       background-color: var(--card-color);
-      border-color: var(--border-color);
-      color: var(--text-color);
+      border: 1.5px solid var(--border-color);
+      box-shadow: 0 8px 24px -6px rgba(147, 51, 234, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .theme-input {
-      background-color: var(--bg-color);
-      border-color: var(--border-color);
-      color: var(--text-color);
+    .whisk-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -6px rgba(236, 72, 153, 0.16);
     }
 
-    .theme-input:focus {
-      outline: none;
-      box-shadow: 0 0 0 2px var(--secondary-color);
+    /* Radio button checked styling using CSS variables */
+    input[type="radio"]:checked + div {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: #ffffff;
+      border-color: transparent;
     }
 
-    /* Gentle floating animation for the kawaii whisk mascot */
-    @keyframes floatWhisk {
-      0%, 100% { transform: translateY(0px) rotate(-4deg); }
-      50% { transform: translateY(-5px) rotate(4deg); }
-    }
-    .whisk-mascot {
-      animation: floatWhisk 3.5s ease-in-out infinite;
+    @keyframes gentleWiggle {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
     }
 
-    /* Gentle twinkle for sparkles */
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.4; transform: scale(0.85); }
-      50% { opacity: 1; transform: scale(1.15); }
+    .whisk-wiggle {
+      animation: gentleWiggle 2.4s ease-in-out infinite;
     }
-    .sparkle-1 { animation: twinkle 2.2s infinite ease-in-out; }
-    .sparkle-2 { animation: twinkle 2.8s infinite ease-in-out 0.6s; }
-    .sparkle-3 { animation: twinkle 2.5s infinite ease-in-out 1.2s; }
 
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
     }
-    ::-webkit-scrollbar-track {
-      background: var(--bg-color);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--border-color);
-      border-radius: 9999px;
+
+    .alarm-ringing {
+      animation: pulseRing 0.8s ease-in-out infinite;
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.22);
     }
   </style>
 </head>
-<body class="antialiased pb-24">
+<body class="min-h-screen pb-16">
 
-  <!-- Friendly Notification Permission Banner -->
-  <div id="notifBanner" class="brand-gradient text-white px-4 py-2.5 shadow-sm transition-all">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+  <!-- Hidden YouTube Player Container for Electric Whisk Audio -->
+  <div id="yt-electric-whisk-host" class="fixed -left-[9999px] -top-[9999px] w-1 h-1 opacity-0 pointer-events-none" aria-hidden="true">
+    <div id="ytElectricWhiskDiv"></div>
+  </div>
+
+  <!-- Notification Permission Banner -->
+  <div id="notifBanner" class="hidden border-b px-4 py-2.5 text-xs sm:text-sm"
+    style="background-color: var(--card-color); border-color: var(--border-color);">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 font-semibold">
-        <span class="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-          <i class="fa-solid fa-bell"></i>
+        <span class="w-7 h-7 rounded-full brand-gradient text-white flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-bell text-xs"></i>
         </span>
-        <span id="notifBannerText">Enable Baking Notifications so Whisked can alert you when your oven timer finishes or it's time to start baking!</span>
+        <span>Turn on baking reminders so <strong>Whisked</strong> can alert you when timers finish or it's time to preheat!</span>
       </div>
-      <div class="flex items-center gap-2 ml-auto">
-        <button onclick="requestNotificationPermission()" id="bannerAllowBtn"
-          class="px-3.5 py-1.5 rounded-xl bg-white text-slate-900 font-bold hover:bg-opacity-90 transition shadow-sm">
+      <div class="flex items-center gap-2">
+        <button onclick="requestNotifPermission()"
+          class="px-3.5 py-1.5 rounded-full text-xs font-extrabold text-white brand-gradient hover:opacity-95 transition shadow-sm">
           Allow Notifications
         </button>
-        <button onclick="testNotificationAlert()"
-          class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold transition">
-          Test Alert
-        </button>
-        <button onclick="dismissNotifBanner()" title="Dismiss" class="p-1.5 rounded-lg hover:bg-white/20 transition">
-          <i class="fa-solid fa-xmark"></i>
+        <button onclick="dismissNotifBanner()"
+          class="px-2.5 py-1.5 rounded-full text-xs font-bold opacity-60 hover:opacity-100">
+          Later
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Top Navigation & Brand Header -->
-  <header class="sticky top-0 z-30 backdrop-blur-md border-b shadow-sm"
-    style="background-color: color-mix(in srgb, var(--card-color) 85%, transparent); border-color: var(--border-color);">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      
-      <!-- Brand Logo & Kawaii Whisk Mascot -->
+  <!-- Active Alarm Ringing Banner -->
+  <div id="ringingBanner" class="hidden sticky top-0 z-50 bg-rose-600 text-white px-4 py-3 shadow-lg">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-14 h-14 rounded-2xl border-2 border-white shadow-soft flex items-center justify-center relative overflow-hidden shrink-0"
-          style="background: linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 20%, var(--card-color)), color-mix(in srgb, var(--secondary-color) 25%, var(--card-color)));">
-          <!-- Custom SVG Kawaii Whisk Mascot -->
-          <svg class="w-12 h-12 whisk-mascot" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Sparkles -->
-            <path class="sparkle-1" d="M18 22L20 27L25 29L20 31L18 36L16 31L11 29L16 27L18 22Z" style="fill: var(--secondary-color);"/>
-            <path class="sparkle-2" d="M82 18L83.5 22L87.5 23.5L83.5 25L82 29L80.5 25L76.5 23.5L80.5 22L82 18Z" style="fill: var(--primary-color);"/>
-            <circle class="sparkle-3" cx="22" cy="65" r="2.5" style="fill: var(--primary-color);"/>
-            <circle class="sparkle-1" cx="79" cy="58" r="2.5" style="fill: var(--secondary-color);"/>
+        <span class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-lg animate-bounce">
+          <i class="fa-solid fa-bell"></i>
+        </span>
+        <div>
+          <p class="font-extrabold text-sm sm:text-base" id="ringingBannerTitle">Baking Timer Finished!</p>
+          <p class="text-xs text-rose-100" id="ringingBannerSub">Check your oven or next recipe step.</p>
+        </div>
+      </div>
+      <button onclick="stopAllAudioAndAlarms()"
+        class="px-5 py-2 rounded-full bg-white text-rose-600 font-extrabold text-xs sm:text-sm shadow hover:bg-rose-50 transition">
+        <i class="fa-solid fa-stop mr-1.5"></i> STOP ALARM
+      </button>
+    </div>
+  </div>
 
-            <!-- Whisk Wire Loops -->
-            <path d="M50 12C33 12 28 36 45 58" stroke="#90A4AE" stroke-width="3" stroke-linecap="round"/>
-            <path d="M50 12C67 12 72 36 55 58" stroke="#90A4AE" stroke-width="3" stroke-linecap="round"/>
-            <path d="M50 12C39 12 36 36 47 58" stroke="#B0BEC5" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M50 12C61 12 64 36 53 58" stroke="#B0BEC5" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M50 12V58" stroke="#CFD8DC" stroke-width="2.5" stroke-linecap="round"/>
-
-            <!-- Soft White Face Backing for Readability -->
-            <ellipse cx="50" cy="36" rx="14" ry="11" fill="#FFF9FB" fill-opacity="0.92"/>
-
-            <!-- Kawaii Sparkling Eyes -->
-            <circle cx="44" cy="35" r="3.3" fill="#4A2C40"/>
-            <circle cx="43" cy="33.8" r="1.2" fill="#FFFFFF"/>
-            <circle cx="45" cy="36.2" r="0.6" fill="#FFFFFF"/>
-
-            <circle cx="56" cy="35" r="3.3" fill="#4A2C40"/>
-            <circle cx="55" cy="33.8" r="1.2" fill="#FFFFFF"/>
-            <circle cx="57" cy="36.2" r="0.6" fill="#FFFFFF"/>
-
-            <!-- Rosy Cheeks -->
-            <ellipse cx="40.5" cy="39" rx="2.8" ry="1.6" style="fill: var(--primary-color);" fill-opacity="0.65"/>
-            <ellipse cx="59.5" cy="39" rx="2.8" ry="1.6" style="fill: var(--primary-color);" fill-opacity="0.65"/>
-
-            <!-- Happy Smile -->
-            <path d="M47.5 39C48.5 41.2 51.5 41.2 52.5 39" stroke="#4A2C40" stroke-width="2" stroke-linecap="round"/>
-
-            <!-- Whisk Collar & Handle -->
-            <rect x="44" y="57" width="12" height="5" rx="2.5" style="fill: var(--secondary-color); stroke: var(--primary-color);" stroke-width="1.5"/>
-            <path d="M45.5 62H54.5L56 84C56 87.3137 53.3137 90 50 90C46.6863 90 44 87.3137 44 84L45.5 62Z" style="fill: var(--primary-color); stroke: var(--secondary-color);" stroke-width="1.5"/>
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b"
+    style="background-color: color-mix(in srgb, var(--card-color) 88%, transparent); border-color: var(--border-color);">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Cute Whisk Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl brand-gradient text-white flex items-center justify-center shadow-md relative">
+          <svg class="w-7 h-7 whisk-wiggle" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 6C22 6 16 17 16 27C16 34 23 40 29 42H35C41 40 48 34 48 27C48 17 42 6 32 6Z" stroke="white" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M32 6C26 6 22 17 22 27C22 34 27 40 30 42H34C37 40 42 34 42 27C42 17 38 6 32 6Z" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+            <line x1="32" y1="6" x2="32" y2="42" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+            <rect x="28" y="42" width="8" height="16" rx="4" fill="white"/>
+            <!-- Cute Eyes & Smile -->
+            <circle cx="27.5" cy="24" r="2.2" fill="white"/>
+            <circle cx="36.5" cy="24" r="2.2" fill="white"/>
+            <path d="M29.5 28.5C30.5 30 33.5 30 34.5 28.5" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-display text-2xl sm:text-3xl brand-text-gradient tracking-wide">
-              whisked
-            </h1>
-            <span class="hidden sm:inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full"
-              style="background-color: var(--soft-tint); color: var(--secondary-color);">
-              PWA App
-            </span>
-          </div>
-          <p class="text-xs sm:text-sm font-medium opacity-75">
-            Any video link • Custom themes • Whisk timers
-          </p>
+          <h1 class="text-2xl font-extrabold tracking-tight brand-text-gradient leading-none">whisked</h1>
+          <p class="text-[11px] font-bold opacity-70 mt-0.5">Save recipe videos &amp; bake on time</p>
         </div>
       </div>
 
-      <!-- Primary Action Buttons -->
+      <!-- Header Actions -->
       <div class="flex items-center gap-2 sm:gap-2.5">
         <button onclick="openThemeModal()"
-          class="px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition flex items-center gap-1.5 shadow-sm hover:opacity-90"
-          style="background-color: var(--soft-tint); color: var(--primary-color); border-color: var(--border-color);"
-          title="Customize app theme & hex colors">
-          <i class="fa-solid fa-palette"></i>
-          <span class="hidden sm:inline">Themes</span>
+          class="px-3.5 py-2 rounded-full border text-xs sm:text-sm font-extrabold flex items-center gap-1.5 hover:opacity-90 transition shadow-sm"
+          style="background-color: var(--card-color); border-color: var(--border-color);">
+          <i class="fa-solid fa-palette" style="color: var(--primary-color);"></i>
+          <span>Themes</span>
         </button>
 
-        <button onclick="testNotificationAlert()"
-          class="px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition flex items-center gap-1.5 shadow-sm hover:opacity-90"
-          style="background-color: var(--card-color); color: var(--secondary-color); border-color: var(--border-color);"
-          title="Test sound & notification popup">
-          <i class="fa-solid fa-bell"></i>
-          <span class="hidden md:inline">Test Alert</span>
+        <button onclick="triggerTestAlert()"
+          class="px-3.5 py-2 rounded-full border text-xs sm:text-sm font-extrabold flex items-center gap-1.5 hover:opacity-90 transition shadow-sm"
+          style="background-color: var(--card-color); border-color: var(--border-color);">
+          <i class="fa-solid fa-bell" style="color: var(--secondary-color);"></i>
+          <span class="hidden sm:inline">Test Alert</span>
         </button>
 
         <button onclick="openAddRecipeModal()"
-          class="px-4 py-2.5 rounded-2xl text-sm font-bold text-white brand-gradient hover:opacity-95 active:scale-95 transition flex items-center gap-2 shadow-soft">
+          class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold text-white brand-gradient flex items-center gap-1.5 hover:opacity-95 transition shadow-md">
           <i class="fa-solid fa-plus"></i>
-          <span>Paste Video Link</span>
+          <span>Save Video</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content Container -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+  <!-- Main Content Grid -->
+  <main class="max-w-6xl mx-auto px-4 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-    <!-- Upcoming Scheduled Bake Reminders Banner (Dynamic) -->
-    <section id="remindersSection" class="hidden">
-      <div class="border-2 rounded-3xl p-4 sm:p-5 shadow-soft"
-        style="background-color: var(--soft-tint); border-color: var(--border-color);">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="font-bold text-base sm:text-lg flex items-center gap-2" style="color: var(--secondary-color);">
-            <span class="w-8 h-8 rounded-xl bg-white flex items-center justify-center shadow-sm" style="color: var(--primary-color);">
-              <i class="fa-solid fa-clock"></i>
-            </span>
-            Upcoming Bake Reminders
-          </h2>
-          <span class="text-xs font-semibold opacity-75">Plays whisking alarm &amp; notifies automatically</span>
+    <!-- Left Column: Saved Recipe Videos (7 cols) -->
+    <section class="lg:col-span-7 space-y-4">
+      <!-- Search & Category Filter Bar -->
+      <div class="whisk-card rounded-3xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs opacity-50"></i>
+            <input type="text" id="searchInput" oninput="renderRecipes()"
+              placeholder="Search saved recipes, ingredients, or platforms..."
+              class="w-full pl-9 pr-4 py-2.5 rounded-2xl border text-sm font-semibold focus:outline-none"
+              style="background-color: var(--bg-color); border-color: var(--border-color);" />
+          </div>
+          <button onclick="openAddRecipeModal()"
+            class="px-4 py-2.5 rounded-2xl text-xs font-extrabold text-white brand-gradient hover:opacity-95 transition shrink-0">
+            <i class="fa-solid fa-link mr-1.5"></i> Paste Link
+          </button>
         </div>
-        <div id="remindersList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <!-- Scheduled reminders injected here -->
+
+        <!-- Category Pills -->
+        <div id="categoryFilterBar" class="flex flex-wrap gap-1.5">
+          <!-- Rendered by JS -->
         </div>
+      </div>
+
+      <!-- Recipes List -->
+      <div id="recipesGrid" class="space-y-4">
+        <!-- Rendered by JS -->
       </div>
     </section>
 
-    <!-- Built-In Baking Multi-Timer Studio + Whisking Sound Selector -->
-    <section class="theme-surface border rounded-3xl p-4 sm:p-6 shadow-soft">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b" style="border-color: var(--border-color);">
-        <div>
-          <h2 class="font-bold text-lg sm:text-xl flex items-center gap-2">
-            <span class="w-8 h-8 rounded-xl flex items-center justify-center" style="background-color: var(--soft-tint); color: var(--primary-color);">
-              <i class="fa-solid fa-hourglass-half"></i>
-            </span>
-            Baking Timers &amp; Whisk Alarms
-          </h2>
-          <p class="text-xs sm:text-sm opacity-75 mt-0.5">
-            Choose your favorite whisking sound effect and run multiple baking timers at once.
-          </p>
-        </div>
+    <!-- Right Column: Baking Timers, Start Reminders & Whisk Sound Settings (5 cols) -->
+    <aside class="lg:col-span-5 space-y-4">
+      <!-- Baking Timers & Whisk Sound Card -->
+      <div class="whisk-card rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-extrabold flex items-center gap-2">
+              <i class="fa-solid fa-clock" style="color: var(--primary-color);"></i>
+              Baking Timers
+            </h2>
+            <p class="text-xs opacity-70 font-semibold">Set countdowns or a start-time alert</p>
+          </div>
 
-        <!-- Whisking Sound Selector & Preview -->
-        <div class="flex flex-wrap items-center gap-2 p-2 rounded-2xl border" style="background-color: var(--bg-color); border-color: var(--border-color);">
-          <span class="text-xs font-bold px-2 flex items-center gap-1.5" style="color: var(--secondary-color);">
-            <i class="fa-solid fa-volume-high"></i> Alarm Sound:
-          </span>
-          <div class="flex rounded-xl overflow-hidden border" style="border-color: var(--border-color);">
-            <button type="button" onclick="setWhiskSoundMode('manual')" id="soundBtnManual"
-              class="px-3 py-1.5 text-xs font-bold transition flex items-center gap-1.5">
-              🥣 Manual Whisk
+          <div class="flex items-center gap-1.5">
+            <button onclick="previewWhiskSound()"
+              class="px-3 py-1.5 rounded-full border text-xs font-extrabold hover:opacity-90 transition"
+              style="background-color: var(--bg-color); border-color: var(--border-color); color: var(--primary-color);">
+              <i class="fa-solid fa-volume-high mr-1"></i> Preview
             </button>
-            <button type="button" onclick="setWhiskSoundMode('electric')" id="soundBtnElectric"
-              class="px-3 py-1.5 text-xs font-bold transition flex items-center gap-1.5">
-              ⚡ Electric Mixer
+            <button onclick="stopAllAudioAndAlarms()"
+              class="px-3 py-1.5 rounded-full bg-rose-100 text-rose-600 text-xs font-extrabold hover:bg-rose-200 transition">
+              <i class="fa-solid fa-stop mr-1"></i> Stop
             </button>
           </div>
-          <button type="button" onclick="previewWhiskSound()"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold text-white brand-gradient hover:opacity-90 transition flex items-center gap-1 shadow-sm">
-            <i class="fa-solid fa-play text-[10px]"></i> Preview Sound
-          </button>
-          <button type="button" onclick="stopAllAudioAndAlarms()" id="stopSoundPreviewBtn"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 transition flex items-center gap-1 shadow-sm">
-            <i class="fa-solid fa-stop text-[10px]"></i> Stop Sound
-          </button>
+        </div>
+
+        <!-- Whisk Alarm Sound Selector -->
+        <div class="p-3 rounded-2xl border space-y-2" style="background-color: var(--bg-color); border-color: var(--border-color);">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider opacity-75">Alarm Whisk Sound</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="soundBtnManual" onclick="setWhiskSoundMode('manual')"
+              class="py-2 px-3 rounded-xl border text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+              <span>🥣 Manual Whisk</span>
+            </button>
+            <button type="button" id="soundBtnElectric" onclick="setWhiskSoundMode('electric')"
+              class="py-2 px-3 rounded-xl border text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+              <span>⚡ Electric Mixer</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Countdown Timer Form -->
+        <form onsubmit="handleAddCountdownTimer(event)" class="space-y-2.5 pt-1">
+          <p class="text-xs font-extrabold uppercase tracking-wider opacity-75">New Countdown Timer</p>
+          <input type="text" id="timerLabelInput" placeholder="e.g. Preheat Oven or Bake Cookies" required
+            class="w-full px-3.5 py-2 rounded-2xl border text-sm font-semibold focus:outline-none"
+            style="background-color: var(--bg-color); border-color: var(--border-color);" />
+          <div class="flex gap-2">
+            <div class="flex-1">
+              <input type="number" id="timerMinsInput" min="0" max="600" value="12" placeholder="Mins"
+                class="w-full px-3 py-2 rounded-2xl border text-sm font-bold text-center focus:outline-none"
+                style="background-color: var(--bg-color); border-color: var(--border-color);" />
+              <span class="block text-[10px] text-center font-bold opacity-60 mt-0.5">Minutes</span>
+            </div>
+            <div class="flex-1">
+              <input type="number" id="timerSecsInput" min="0" max="59" value="0" placeholder="Secs"
+                class="w-full px-3 py-2 rounded-2xl border text-sm font-bold text-center focus:outline-none"
+                style="background-color: var(--bg-color); border-color: var(--border-color);" />
+              <span class="block text-[10px] text-center font-bold opacity-60 mt-0.5">Seconds</span>
+            </div>
+            <button type="submit"
+              class="px-4 py-2 rounded-2xl text-xs font-extrabold text-white brand-gradient hover:opacity-95 transition self-start h-[38px]">
+              <i class="fa-solid fa-play mr-1"></i> Start
+            </button>
+          </div>
+        </form>
+
+        <!-- Start-Time Baking Reminder Form -->
+        <form onsubmit="handleAddStartTimeReminder(event)" class="space-y-2.5 pt-2 border-t" style="border-color: var(--border-color);">
+          <p class="text-xs font-extrabold uppercase tracking-wider opacity-75">Schedule Start-Time Alert</p>
+          <div class="flex gap-2">
+            <input type="text" id="reminderLabelInput" placeholder="e.g. Start Cinnamon Rolls" required
+              class="flex-1 px-3.5 py-2 rounded-2xl border text-sm font-semibold focus:outline-none"
+              style="background-color: var(--bg-color); border-color: var(--border-color);" />
+            <input type="time" id="reminderTimeInput" required
+              class="px-3 py-2 rounded-2xl border text-sm font-bold focus:outline-none"
+              style="background-color: var(--bg-color); border-color: var(--border-color);" />
+            <button type="submit"
+              class="px-3.5 py-2 rounded-2xl text-xs font-extrabold text-white brand-gradient hover:opacity-95 transition shrink-0">
+              <i class="fa-solid fa-bell"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Active Timers List -->
+        <div id="timersList" class="space-y-2.5 pt-2">
+          <!-- Rendered by JS -->
         </div>
       </div>
-
-      <!-- Quick Preset Timer Pills -->
-      <div class="flex flex-wrap items-center gap-2 pt-4">
-        <span class="text-xs font-bold uppercase tracking-wider opacity-75 mr-1">Quick Add:</span>
-        <button onclick="addQuickTimer('Quick Test Timer', 0.1)" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition hover:opacity-85"
-          style="background-color: var(--soft-tint); color: var(--primary-color); border-color: var(--border-color);">
-          +6s (Test)
-        </button>
-        <button onclick="addQuickTimer('Chill / Rest', 5)" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition hover:opacity-85"
-          style="background-color: var(--bg-color); color: var(--secondary-color); border-color: var(--border-color);">
-          +5m
-        </button>
-        <button onclick="addQuickTimer('Preheat Oven', 10)" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition hover:opacity-85"
-          style="background-color: var(--bg-color); color: var(--secondary-color); border-color: var(--border-color);">
-          +10m
-        </button>
-        <button onclick="addQuickTimer('Bake Batch', 15)" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition hover:opacity-85"
-          style="background-color: var(--bg-color); color: var(--secondary-color); border-color: var(--border-color);">
-          +15m
-        </button>
-        <button onclick="addQuickTimer('Golden Crust', 30)" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition hover:opacity-85"
-          style="background-color: var(--bg-color); color: var(--secondary-color); border-color: var(--border-color);">
-          +30m
-        </button>
-      </div>
-
-      <!-- Custom Timer Creator Form -->
-      <form onsubmit="handleCreateTimer(event)" class="mt-4 flex flex-wrap items-end gap-3">
-        <div class="flex-1 min-w-[180px]">
-          <label class="block text-xs font-bold opacity-80 mb-1">Timer Label</label>
-          <input type="text" id="timerLabelInput" placeholder="e.g., Whip Buttercream" required
-            class="theme-input w-full px-3.5 py-2 rounded-2xl border text-sm font-medium" />
-        </div>
-        <div class="w-24">
-          <label class="block text-xs font-bold opacity-80 mb-1">Minutes</label>
-          <input type="number" id="timerMinInput" min="0" max="999" value="12"
-            class="theme-input w-full px-3 py-2 rounded-2xl border text-sm font-bold text-center" />
-        </div>
-        <div class="w-24">
-          <label class="block text-xs font-bold opacity-80 mb-1">Seconds</label>
-          <input type="number" id="timerSecInput" min="0" max="59" value="0"
-            class="theme-input w-full px-3 py-2 rounded-2xl border text-sm font-bold text-center" />
-        </div>
-        <button type="submit"
-          class="px-5 py-2 rounded-2xl text-sm font-bold text-white brand-gradient hover:opacity-95 transition shadow-sm flex items-center gap-2 h-[38px]">
-          <i class="fa-solid fa-play text-xs"></i>
-          <span>Start Timer</span>
-        </button>
-      </form>
-
-      <!-- Active Timers Grid -->
-      <div id="timersContainer" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        <!-- Timer cards rendered via JS -->
-      </div>
-    </section>
-
-    <!-- Saved Recipe Videos Library -->
-    <section class="space-y-4">
-      <!-- Filter & Search Controls -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="flex items-center gap-2 overflow-x-auto pb-1" id="categoryPills">
-          <button onclick="setCategoryFilter('All')" data-cat="All"
-            class="cat-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
-            All Recipes
-          </button>
-          <button onclick="setCategoryFilter('Cakes & Cupcakes')" data-cat="Cakes & Cupcakes"
-            class="cat-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
-            🧁 Cakes &amp; Cupcakes
-          </button>
-          <button onclick="setCategoryFilter('Cookies')" data-cat="Cookies"
-            class="cat-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
-            🍪 Cookies
-          </button>
-          <button onclick="setCategoryFilter('Bread & Pastries')" data-cat="Bread & Pastries"
-            class="cat-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
-            🥐 Bread &amp; Pastries
-          </button>
-          <button onclick="setCategoryFilter('No-Bake')" data-cat="No-Bake"
-            class="cat-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
-            🍨 No-Bake
-          </button>
-          <button onclick="setCategoryFilter('Savory Cooking')" data-cat="Savory Cooking"
-            class="cat-pill px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
-            🍝 Savory Cooking
-          </button>
-        </div>
-
-        <!-- Search Box -->
-        <div class="relative w-full md:w-72">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 opacity-60 text-sm" style="color: var(--secondary-color);"></i>
-          <input type="text" id="searchInput" oninput="renderRecipes()" placeholder="Search recipes or platforms..."
-            class="theme-surface w-full pl-10 pr-4 py-2 rounded-2xl border focus:outline-none text-sm font-medium shadow-sm" />
-        </div>
-      </div>
-
-      <!-- Recipe Video Cards Grid -->
-      <div id="recipesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Cards rendered dynamically -->
-      </div>
-    </section>
-
+    </aside>
   </main>
 
-  <!-- MODAL 1: Save / Paste Recipe Video Link (ANY Platform) -->
-  <div id="addRecipeModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="theme-surface rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border-color);">
-        <h3 class="font-bold text-xl flex items-center gap-2">
-          <span class="w-8 h-8 rounded-xl flex items-center justify-center" style="background-color: var(--soft-tint); color: var(--primary-color);">
-            <i class="fa-solid fa-link"></i>
-          </span>
-          <span id="modalFormTitle">Save Video from Any Platform</span>
-        </h3>
-        <button onclick="closeAddRecipeModal()" class="w-8 h-8 rounded-full flex items-center justify-center transition hover:opacity-80" style="background-color: var(--bg-color);">
+  <!-- Modal 1: Save New Recipe Video + Connected Ingredients/Steps List Builder -->
+  <div id="addRecipeModal" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="whisk-card w-full max-w-lg rounded-3xl p-6 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-extrabold brand-text-gradient">Save a Recipe Video</h2>
+        <button onclick="closeAddRecipeModal()" class="w-8 h-8 rounded-full flex items-center justify-center hover:opacity-75"
+          style="background-color: var(--bg-color);">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <form onsubmit="handleSaveRecipe(event)" class="mt-4 space-y-4">
-        <input type="hidden" id="editRecipeId" value="" />
+      <form id="addRecipeForm" onsubmit="handleSaveRecipe(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider mb-1 opacity-75">Video Link (Any Platform)</label>
+          <input type="url" id="recipeUrlInput" required
+            placeholder="Paste YouTube, TikTok, Instagram, Facebook, Pinterest, Vimeo, Dailymotion, or any video URL..."
+            class="w-full px-3.5 py-2.5 rounded-2xl border text-sm font-semibold focus:outline-none"
+            style="background-color: var(--bg-color); border-color: var(--border-color);" />
+        </div>
 
         <div>
-          <div class="flex items-center justify-between mb-1">
-            <label class="text-xs font-bold">Video Link (YouTube, TikTok, Instagram, Pinterest, Vimeo, Facebook, Reddit, Blogs, MP4, etc.)</label>
-            <button type="button" onclick="pasteFromClipboard()" class="text-xs font-bold hover:underline flex items-center gap-1 shrink-0 ml-2" style="color: var(--primary-color);">
-              <i class="fa-regular fa-paste"></i> Paste
+          <label class="block text-xs font-extrabold uppercase tracking-wider mb-1 opacity-75">Recipe Title</label>
+          <input type="text" id="recipeTitleInput" required
+            placeholder="e.g. Bakery-Style Chocolate Chip Cookies"
+            class="w-full px-3.5 py-2.5 rounded-2xl border text-sm font-semibold focus:outline-none"
+            style="background-color: var(--bg-color); border-color: var(--border-color);" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider mb-1 opacity-75">Category</label>
+            <select id="recipeCategoryInput" class="w-full px-3.5 py-2.5 rounded-2xl border text-sm font-semibold focus:outline-none"
+              style="background-color: var(--bg-color); border-color: var(--border-color);">
+              <option value="Cakes & Cupcakes">🎂 Cakes &amp; Cupcakes</option>
+              <option value="Cookies">🍪 Cookies</option>
+              <option value="Bread & Pastry">🥐 Bread &amp; Pastry</option>
+              <option value="No-Bake">🍨 No-Bake</option>
+              <option value="Savory & Cooking">🍝 Savory &amp; Cooking</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider mb-1 opacity-75">Baking / Prep Time (mins)</label>
+            <input type="number" id="recipeTimeInput" min="1" max="600" value="25" required
+              class="w-full px-3.5 py-2.5 rounded-2xl border text-sm font-semibold focus:outline-none"
+              style="background-color: var(--bg-color); border-color: var(--border-color);" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider mb-1 opacity-75">Difficulty Level</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="recipeDifficulty" value="Beginner" checked class="peer sr-only" />
+              <div class="text-center py-2 px-2 rounded-xl border text-xs font-bold transition"
+                style="border-color: var(--border-color);">🌱 Beginner</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="recipeDifficulty" value="Intermediate" class="peer sr-only" />
+              <div class="text-center py-2 px-2 rounded-xl border text-xs font-bold transition"
+                style="border-color: var(--border-color);">👩‍🍳 Intermediate</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="recipeDifficulty" value="Master Baker" class="peer sr-only" />
+              <div class="text-center py-2 px-2 rounded-xl border text-xs font-bold transition"
+                style="border-color: var(--border-color);">👑 Master Baker</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Interactive Ingredients & Steps List Builder (Connected to Recipe Preview) -->
+        <div class="p-3.5 rounded-2xl border space-y-2.5" style="background-color: var(--bg-color); border-color: var(--border-color);">
+          <div class="flex items-center justify-between gap-2">
+            <label class="block text-xs font-extrabold uppercase tracking-wider opacity-80">
+              <i class="fa-solid fa-list-check mr-1" style="color: var(--primary-color);"></i>
+              Ingredients &amp; Steps List
+            </label>
+            <span id="draftListCountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full"
+              style="background-color: var(--card-color); color: var(--primary-color);">
+              0 items
+            </span>
+          </div>
+
+          <div class="flex gap-2">
+            <input type="text" id="newRecipeListItemInput"
+              placeholder="e.g. 2 cups all-purpose flour or Preheat oven to 350°F"
+              onkeydown="if(event.key === 'Enter'){ event.preventDefault(); addDraftRecipeListItem(); }"
+              class="flex-1 px-3.5 py-2 rounded-xl border text-sm font-medium focus:outline-none"
+              style="background-color: var(--card-color); border-color: var(--border-color);" />
+            <button type="button" onclick="addDraftRecipeListItem()"
+              class="px-3.5 py-2 rounded-xl text-xs font-extrabold text-white brand-gradient hover:opacity-95 transition shrink-0 shadow-sm">
+              <i class="fa-solid fa-plus mr-1"></i> Add
             </button>
           </div>
-          <input type="url" id="recipeUrlInput" oninput="previewUrlPlatform()" required
-            placeholder="https://..."
-            class="theme-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium" />
-          <div id="detectedPlatformBadge" class="mt-1.5 text-xs font-bold hidden flex items-center gap-1.5" style="color: var(--secondary-color);"></div>
-        </div>
 
-        <div>
-          <label class="block text-xs font-bold mb-1">Recipe Title</label>
-          <input type="text" id="recipeTitleInput" required placeholder="e.g., Strawberry Matcha Swiss Roll"
-            class="theme-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs font-bold mb-1">Category</label>
-            <select id="recipeCategoryInput"
-              class="theme-input w-full px-3 py-2.5 rounded-2xl border text-xs sm:text-sm font-semibold">
-              <option value="Cakes & Cupcakes">🧁 Cakes &amp; Cupcakes</option>
-              <option value="Cookies">🍪 Cookies</option>
-              <option value="Bread & Pastries">🥐 Bread &amp; Pastries</option>
-              <option value="No-Bake">🍨 No-Bake</option>
-              <option value="Savory Cooking">🍝 Savory Cooking</option>
-            </select>
+          <div id="draftRecipeListContainer" class="space-y-1.5 max-h-40 overflow-y-auto pr-0.5">
+            <!-- Populated dynamically as user adds list items -->
           </div>
-          <div>
-            <label class="block text-xs font-bold mb-1">Difficulty</label>
-            <select id="recipeDifficultyInput"
-              class="theme-input w-full px-3 py-2.5 rounded-2xl border text-xs sm:text-sm font-semibold">
-              <option value="Beginner">🌱 Beginner</option>
-              <option value="Intermediate">👩‍🍳 Intermediate</option>
-              <option value="Pro">⭐ Pro Baker</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold mb-1">Bake Time (mins)</label>
-            <input type="number" id="recipeBakeMinsInput" min="1" max="600" value="25"
-              class="theme-input w-full px-3 py-2.5 rounded-2xl border text-sm font-semibold" />
-          </div>
+
+          <p class="text-[11px] opacity-65">
+            Every item added here connects automatically to your interactive checklist in <strong>Watch / Steps</strong>!
+          </p>
         </div>
 
-        <div>
-          <label class="block text-xs font-bold mb-1">Ingredients Checklist &amp; Notes <span class="font-normal opacity-70">(one item per line)</span></label>
-          <textarea id="recipeNotesInput" rows="4" placeholder="2 cups all-purpose flour&#10;1 cup unsalted butter (softened)&#10;Bake at 350°F for 25 mins"
-            class="theme-input w-full px-4 py-2.5 rounded-2xl border text-sm font-medium"></textarea>
-        </div>
-
-        <div class="pt-2 flex items-center justify-end gap-2">
+        <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeAddRecipeModal()"
-            class="px-4 py-2.5 rounded-2xl text-sm font-bold transition hover:opacity-80" style="background-color: var(--bg-color);">
+            class="px-4 py-2.5 rounded-2xl border text-xs font-extrabold hover:opacity-80"
+            style="border-color: var(--border-color);">
             Cancel
           </button>
           <button type="submit"
-            class="px-6 py-2.5 rounded-2xl text-sm font-bold text-white brand-gradient hover:opacity-95 shadow-soft transition">
-            Save to Whisked
+            class="px-5 py-2.5 rounded-2xl text-xs font-extrabold text-white brand-gradient hover:opacity-95 shadow-md">
+            <i class="fa-solid fa-heart mr-1.5"></i> Save Recipe
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL 2: Custom Themes & Hex Color Picker -->
-  <div id="themeModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="theme-surface rounded-3xl max-w-lg w-full p-6 shadow-2xl border-2 max-h-[92vh] overflow-y-auto space-y-5">
-      <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border-color);">
-        <h3 class="font-bold text-xl flex items-center gap-2">
-          <span class="w-8 h-8 rounded-xl flex items-center justify-center" style="background-color: var(--soft-tint); color: var(--primary-color);">
-            <i class="fa-solid fa-palette"></i>
+  <!-- Modal 2: Watch / Steps Recipe Detail Modal -->
+  <div id="recipeDetailModal" class="hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="whisk-card w-full max-w-3xl rounded-3xl p-5 sm:p-6 max-h-[92vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="detailMetaBadge" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full mb-1.5"
+            style="background-color: var(--bg-color); color: var(--primary-color);">
+            YouTube • Cookies • 12 mins
           </span>
-          <span>Customize App Theme</span>
-        </h3>
-        <button onclick="closeThemeModal()" class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--bg-color);">
+          <h2 id="detailTitle" class="text-xl sm:text-2xl font-extrabold leading-snug">Recipe Title</h2>
+        </div>
+        <button onclick="closeRecipeDetailModal()" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 hover:opacity-80"
+          style="background-color: var(--bg-color);">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <!-- Built-in Cute Presets -->
-      <div>
-        <label class="block text-xs font-bold uppercase tracking-wider opacity-75 mb-2.5">Built-In Baking Themes</label>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button type="button" onclick="applyPresetTheme('berry')"
-            class="p-3 rounded-2xl border-2 text-left flex items-center gap-3 transition hover:scale-[1.01]"
-            style="background-color: #FFF5F8; border-color: #F8BBD0; color: #4A2C40;">
-            <div class="flex -space-x-1.5 shrink-0">
-              <span class="w-6 h-6 rounded-full border-2 border-white shadow-sm" style="background:#D81B60;"></span>
-              <span class="w-6 h-6 rounded-full border-2 border-white shadow-sm" style="background:#8E24AA;"></span>
-            </div>
-            <div>
-              <div class="font-bold text-sm">Berry Whisk</div>
-              <div class="text-[11px] opacity-75">Pastel Pink &amp; Purple</div>
-            </div>
+      <!-- Direct Video Link Bar (Copy Link & Play Video) -->
+      <div class="p-3 rounded-2xl border flex flex-wrap items-center justify-between gap-2"
+        style="background-color: var(--bg-color); border-color: var(--border-color);">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <i class="fa-solid fa-link text-xs shrink-0" style="color: var(--primary-color);"></i>
+          <span id="detailUrlText" class="text-xs font-bold truncate opacity-85">https://...</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="copyActiveRecipeLink()"
+            class="px-3 py-1.5 rounded-xl border text-xs font-extrabold hover:opacity-90 transition"
+            style="background-color: var(--card-color); border-color: var(--border-color);">
+            <i class="fa-regular fa-copy mr-1"></i> Copy Link
           </button>
+          <a id="detailOpenExternalBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-white brand-gradient hover:opacity-95 transition">
+            <i class="fa-solid fa-play mr-1"></i> Play Video
+          </a>
+        </div>
+      </div>
 
-          <button type="button" onclick="applyPresetTheme('matcha')"
-            class="p-3 rounded-2xl border-2 text-left flex items-center gap-3 transition hover:scale-[1.01]"
-            style="background-color: #F2FBF7; border-color: #B2DFDB; color: #1B4332;">
-            <div class="flex -space-x-1.5 shrink-0">
-              <span class="w-6 h-6 rounded-full border-2 border-white shadow-sm" style="background:#2E7D32;"></span>
-              <span class="w-6 h-6 rounded-full border-2 border-white shadow-sm" style="background:#00897B;"></span>
-            </div>
-            <div>
-              <div class="font-bold text-sm">Matcha Cream</div>
-              <div class="text-[11px] opacity-75">Mint &amp; Sweet Sage</div>
-            </div>
+      <!-- Player Mode Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-2xl border"
+        style="background-color: var(--card-color); border-color: var(--border-color);">
+        <span class="text-xs font-bold opacity-75">
+          <i class="fa-solid fa-tv mr-1" style="color: var(--secondary-color);"></i> Player Mode:
+        </span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="playerModeEmbedBtn" onclick="switchDetailPlayerMode('embed')"
+            class="px-3 py-1 rounded-full text-xs font-extrabold transition">
+            Clean Video Player
           </button>
-
-          <button type="button" onclick="applyPresetTheme('lemon')"
-            class="p-3 rounded-2xl border-2 text-left flex items-center gap-3 transition hover:scale-[1.01]"
-            style="background-color: #FFFDF2; border-color: #FFE082; color: #5D4037;">
-            <div class="flex -space-x-1.5 shrink-0">
-              <span class="w-6 h-6 rounded-full border-2 border-white shadow-sm" style="background:#F57C00;"></span>
-              <span class="w-6 h-6 rounded-full border-2 border-white shadow-sm" style="background:#E65100;"></span>
-            </div>
-            <div>
-              <div class="font-bold text-sm">Lemon Tart</div>
-              <div class="text-[11px] opacity-75">Butter Yellow &amp; Peach</div>
-            </div>
-          </button>
-
-          <button type="button" onclick="applyPresetTheme('cocoa')"
-            class="p-3 rounded-2xl border-2 text-left flex items-center gap-3 transition hover:scale-[1.01]"
-            style="background-color: #1E152A; border-color: #4A3563; color: #F8EAF6;">
-            <div class="flex -space-x-1.5 shrink-0">
-              <span class="w-6 h-6 rounded-full border-2 border-white/40 shadow-sm" style="background:#F06292;"></span>
-              <span class="w-6 h-6 rounded-full border-2 border-white/40 shadow-sm" style="background:#BA68C8;"></span>
-            </div>
-            <div>
-              <div class="font-bold text-sm">Midnight Cocoa</div>
-              <div class="text-[11px] opacity-75">Dark Plum &amp; Rose</div>
-            </div>
+          <button type="button" id="playerModeFullBtn" onclick="switchDetailPlayerMode('full')"
+            class="px-3 py-1 rounded-full text-xs font-extrabold transition">
+            Full Source Page
           </button>
         </div>
       </div>
 
-      <!-- Custom Hex Code Creator -->
-      <div class="pt-3 border-t space-y-3" style="border-color: var(--border-color);">
-        <div class="flex items-center justify-between">
-          <label class="text-xs font-bold uppercase tracking-wider opacity-75">Custom Hex Code Creator</label>
-          <span class="text-[11px] font-semibold opacity-70">Updates live &amp; auto-saves</span>
+      <!-- In-App Video Player Frame -->
+      <div id="detailPlayerContainer" class="rounded-2xl overflow-hidden border bg-black aspect-video relative"
+        style="border-color: var(--border-color);">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Connected Interactive Ingredients & Baking Checklist -->
+      <div class="p-4 rounded-2xl border space-y-3" style="background-color: var(--bg-color); border-color: var(--border-color);">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--secondary-color);">
+            <i class="fa-solid fa-list-check mr-1"></i> Interactive Ingredients &amp; Baking Checklist
+          </h3>
+          <span class="text-[11px] font-bold opacity-65">Tap items to check off</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <!-- Primary Color -->
-          <div class="p-3 rounded-2xl border" style="background-color: var(--bg-color); border-color: var(--border-color);">
-            <label class="block text-xs font-bold mb-1.5">Primary Color</label>
-            <div class="flex items-center gap-2">
-              <input type="color" id="primaryPicker" oninput="syncHexFromPicker('primary')"
-                class="w-9 h-9 rounded-xl cursor-pointer border-0 bg-transparent p-0 shrink-0" />
-              <input type="text" id="primaryHexInput" maxlength="7" oninput="syncPickerFromHex('primary')"
-                placeholder="#D81B60"
-                class="theme-surface w-full px-2.5 py-1.5 rounded-xl border text-xs font-mono font-bold uppercase" />
-            </div>
-          </div>
+        <div id="detailChecklistContainer" class="space-y-2">
+          <!-- Rendered by JS -->
+        </div>
 
-          <!-- Secondary / Accent Color -->
-          <div class="p-3 rounded-2xl border" style="background-color: var(--bg-color); border-color: var(--border-color);">
-            <label class="block text-xs font-bold mb-1.5">Secondary Color</label>
-            <div class="flex items-center gap-2">
-              <input type="color" id="secondaryPicker" oninput="syncHexFromPicker('secondary')"
-                class="w-9 h-9 rounded-xl cursor-pointer border-0 bg-transparent p-0 shrink-0" />
-              <input type="text" id="secondaryHexInput" maxlength="7" oninput="syncPickerFromHex('secondary')"
-                placeholder="#8E24AA"
-                class="theme-surface w-full px-2.5 py-1.5 rounded-xl border text-xs font-mono font-bold uppercase" />
-            </div>
-          </div>
-
-          <!-- Background Tint -->
-          <div class="p-3 rounded-2xl border" style="background-color: var(--bg-color); border-color: var(--border-color);">
-            <label class="block text-xs font-bold mb-1.5">Background Tint</label>
-            <div class="flex items-center gap-2">
-              <input type="color" id="bgPicker" oninput="syncHexFromPicker('bg')"
-                class="w-9 h-9 rounded-xl cursor-pointer border-0 bg-transparent p-0 shrink-0" />
-              <input type="text" id="bgHexInput" maxlength="7" oninput="syncPickerFromHex('bg')"
-                placeholder="#FFF5F8"
-                class="theme-surface w-full px-2.5 py-1.5 rounded-xl border text-xs font-mono font-bold uppercase" />
-            </div>
-          </div>
+        <!-- Quick Add Item Directly Inside Preview -->
+        <div class="flex gap-2 pt-1">
+          <input type="text" id="detailQuickAddItemInput"
+            placeholder="Add another ingredient or step..."
+            onkeydown="if(event.key === 'Enter'){ event.preventDefault(); addItemToActiveRecipe(); }"
+            class="flex-1 px-3 py-2 rounded-xl border text-xs font-semibold focus:outline-none"
+            style="background-color: var(--card-color); border-color: var(--border-color);" />
+          <button type="button" onclick="addItemToActiveRecipe()"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold text-white brand-gradient hover:opacity-95 transition shrink-0">
+            <i class="fa-solid fa-plus mr-1"></i> Add
+          </button>
         </div>
       </div>
 
-      <div class="flex justify-end pt-2">
-        <button onclick="closeThemeModal()"
-          class="px-6 py-2.5 rounded-2xl text-sm font-bold text-white brand-gradient shadow-soft">
+      <!-- Footer Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button type="button" onclick="startTimerFromActiveRecipe()"
+          class="px-4 py-2.5 rounded-2xl text-xs font-extrabold text-white brand-gradient hover:opacity-95 transition shadow">
+          <i class="fa-solid fa-stopwatch mr-1.5"></i> Start Baking Timer
+        </button>
+        <button type="button" onclick="closeRecipeDetailModal()"
+          class="px-4 py-2.5 rounded-2xl border text-xs font-extrabold hover:opacity-80"
+          style="border-color: var(--border-color);">
           Done
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 3: Schedule "When to Start" Bake Reminder -->
-  <div id="scheduleModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="theme-surface rounded-3xl max-w-md w-full p-6 shadow-2xl border-2">
-      <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border-color);">
-        <h3 class="font-bold text-lg flex items-center gap-2" style="color: var(--secondary-color);">
-          <i class="fa-solid fa-bell" style="color: var(--primary-color);"></i>
-          <span>Schedule Bake Reminder</span>
-        </h3>
-        <button onclick="closeScheduleModal()" class="w-8 h-8 rounded-full flex items-center justify-center" style="background-color: var(--bg-color);">
+  <!-- Modal 3: Custom Themes & Hex Code Studio -->
+  <div id="themeModal" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="whisk-card w-full max-w-md rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-extrabold brand-text-gradient">Whisked Theme Studio</h2>
+        <button onclick="closeThemeModal()" class="w-8 h-8 rounded-full flex items-center justify-center hover:opacity-75"
+          style="background-color: var(--bg-color);">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <div class="mt-4 space-y-4">
-        <p class="text-sm opacity-85">
-          When should <strong style="color: var(--primary-color);">Whisked</strong> remind you to start making <strong id="scheduleRecipeName" style="color: var(--secondary-color);">this recipe</strong>?
-        </p>
-
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider opacity-70 mb-2">Quick Start Options</label>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" onclick="scheduleQuickOffset(0.166)"
-              class="py-2 px-2 rounded-2xl text-xs font-bold border transition"
-              style="background-color: var(--soft-tint); color: var(--primary-color); border-color: var(--border-color);">
-              In 10 Secs (Test!)
-            </button>
-            <button type="button" onclick="scheduleQuickOffset(15)"
-              class="py-2 px-2 rounded-2xl text-xs font-bold border transition"
-              style="background-color: var(--bg-color); color: var(--secondary-color); border-color: var(--border-color);">
-              In 15 Mins
-            </button>
-            <button type="button" onclick="scheduleQuickOffset(60)"
-              class="py-2 px-2 rounded-2xl text-xs font-bold border transition"
-              style="background-color: var(--bg-color); color: var(--secondary-color); border-color: var(--border-color);">
-              In 1 Hour
-            </button>
-          </div>
+      <div class="space-y-2">
+        <p class="text-xs font-extrabold uppercase tracking-wider opacity-75">Built-In Cute Palettes</p>
+        <div id="presetThemesGrid" class="grid grid-cols-2 gap-2">
+          <!-- Rendered by JS -->
         </div>
-
-        <form onsubmit="handleCustomSchedule(event)" class="pt-2 border-t space-y-3" style="border-color: var(--border-color);">
-          <div>
-            <label class="block text-xs font-bold mb-1">Or pick an exact time today:</label>
-            <input type="time" id="customReminderTime" required
-              class="theme-input w-full px-4 py-2.5 rounded-2xl border text-base font-bold" />
-          </div>
-          <button type="submit"
-            class="w-full py-3 rounded-2xl text-sm font-bold text-white brand-gradient hover:opacity-95 shadow-soft transition">
-            Set Start-Time Notification
-          </button>
-        </form>
       </div>
-    </div>
-  </div>
 
-  <!-- MODAL 4: Universal Recipe Video Viewer & Interactive Checklist -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="theme-surface rounded-3xl max-w-2xl w-full p-6 shadow-2xl border-2 max-h-[92vh] overflow-y-auto space-y-4">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <span id="detailBadge" class="inline-block text-xs font-bold px-3 py-1 rounded-full mb-1"
-            style="background-color: var(--soft-tint); color: var(--secondary-color);"></span>
-          <h3 id="detailTitle" class="font-bold text-2xl"></h3>
+      <div class="space-y-3 pt-2 border-t" style="border-color: var(--border-color);">
+        <p class="text-xs font-extrabold uppercase tracking-wider opacity-75">Custom Hex Colors</p>
+
+        <div class="flex items-center justify-between gap-3">
+          <label class="text-xs font-bold">Primary Accent</label>
+          <div class="flex items-center gap-2">
+            <input type="color" id="primaryColorPicker" oninput="syncHexInput('primary', this.value)" class="w-8 h-8 rounded-lg cursor-pointer border-0" />
+            <input type="text" id="primaryHexInput" maxlength="7" oninput="applyCustomHexFromInput()"
+              class="w-24 px-2.5 py-1.5 rounded-xl border text-xs font-mono font-bold uppercase"
+              style="background-color: var(--bg-color); border-color: var(--border-color);" />
+          </div>
         </div>
-        <button onclick="closeDetailModal()" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style="background-color: var(--bg-color);">
-          <i class="fa-solid fa-xmark"></i>
+
+        <div class="flex items-center justify-between gap-3">
+          <label class="text-xs font-bold">Secondary Accent</label>
+          <div class="flex items-center gap-2">
+            <input type="color" id="secondaryColorPicker" oninput="syncHexInput('secondary', this.value)" class="w-8 h-8 rounded-lg cursor-pointer border-0" />
+            <input type="text" id="secondaryHexInput" maxlength="7" oninput="applyCustomHexFromInput()"
+              class="w-24 px-2.5 py-1.5 rounded-xl border text-xs font-mono font-bold uppercase"
+              style="background-color: var(--bg-color); border-color: var(--border-color);" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <label class="text-xs font-bold">Background Tint</label>
+          <div class="flex items-center gap-2">
+            <input type="color" id="bgColorPicker" oninput="syncHexInput('bg', this.value)" class="w-8 h-8 rounded-lg cursor-pointer border-0" />
+            <input type="text" id="bgHexInput" maxlength="7" oninput="applyCustomHexFromInput()"
+              class="w-24 px-2.5 py-1.5 rounded-xl border text-xs font-mono font-bold uppercase"
+              style="background-color: var(--bg-color); border-color: var(--border-color);" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button onclick="closeThemeModal()"
+          class="px-5 py-2.5 rounded-2xl text-xs font-extrabold text-white brand-gradient hover:opacity-95 shadow">
+          Apply Theme
         </button>
       </div>
-
-      <!-- Universal Video Embed or Direct Launcher -->
-      <div id="detailMediaContainer" class="rounded-2xl overflow-hidden border" style="background-color: var(--bg-color); border-color: var(--border-color);">
-        <!-- Populated dynamically -->
-      </div>
-
-      <!-- Interactive Ingredients & Notes Checklist -->
-      <div class="rounded-2xl p-4 border" style="background-color: var(--bg-color); border-color: var(--border-color);">
-        <div class="flex items-center justify-between mb-2">
-          <h4 class="text-xs font-bold uppercase tracking-wider" style="color: var(--secondary-color);">
-            Interactive Ingredients &amp; Baking Checklist
-          </h4>
-          <span class="text-[11px] opacity-70">Tap items to check off</span>
-        </div>
-        <div id="detailChecklist" class="space-y-1.5 text-sm"></div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="detailStartTimerBtn"
-            class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-white brand-gradient transition flex items-center gap-2">
-            <i class="fa-solid fa-hourglass-start"></i>
-            <span>Start Bake Timer</span>
-          </button>
-          <button id="detailRemindBtn"
-            class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition flex items-center gap-2"
-            style="background-color: var(--soft-tint); color: var(--primary-color); border-color: var(--border-color);">
-            <i class="fa-solid fa-bell"></i>
-            <span>Remind Me to Start</span>
-          </button>
-        </div>
-
-        <a id="detailExternalLink" href="#" target="_blank" rel="noopener noreferrer"
-          class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border transition flex items-center gap-1.5"
-          style="border-color: var(--border-color); color: var(--secondary-color);">
-          <span>Open Original Link</span>
-          <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-        </a>
-      </div>
     </div>
   </div>
 
-  <!-- In-App Alert / Alarm Modal (Shows when a timer finishes, reminder triggers, or Test Alert is clicked) -->
-  <div id="alarmPopup" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 hidden max-w-md w-auto sm:w-full theme-surface border-2 rounded-3xl p-5 shadow-2xl" style="border-color: #E11D48;">
-    <div class="flex items-start gap-3.5">
-      <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-xl shrink-0 shadow-soft animate-bounce">
-        <i class="fa-solid fa-bell"></i>
-      </div>
-      <div class="flex-1 min-w-0">
-        <h4 id="alarmPopupTitle" class="font-bold text-lg text-rose-600">Time to Bake!</h4>
-        <p id="alarmPopupBody" class="text-xs sm:text-sm mt-0.5 font-semibold opacity-90"></p>
-        <div class="mt-3.5 flex items-center gap-2">
-          <button onclick="dismissAlarmPopup()"
-            class="w-full py-2.5 px-4 rounded-2xl text-sm font-extrabold uppercase tracking-wide text-white bg-rose-600 hover:bg-rose-700 active:scale-95 transition shadow-md flex items-center justify-center gap-2">
-            <i class="fa-solid fa-stop"></i>
-            <span>STOP ALARM</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 pointer-events-none"></div>
 
-  <!-- Subtle Toast Message -->
-  <div id="toastMsg" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full text-white text-xs sm:text-sm font-bold shadow-lg brand-gradient">
-  </div>
-
-  <!-- Hidden YouTube IFrame Audio Player for Electric Whisk Sound (Video ID: Vmc_7JadlTU) -->
-  <div id="ytElectricWhiskWrapper" class="fixed -left-[9999px] -top-[9999px] w-1 h-1 opacity-0 pointer-events-none overflow-hidden" aria-hidden="true">
-    <div id="ytElectricWhiskPlayer"></div>
-  </div>
-
-  <!-- YouTube IFrame Player API -->
+  <!-- YouTube IFrame API -->
   <script src="https://www.youtube.com/iframe_api"></script>
 
   <script>
-    // =========================================================================
-    // STATE, THEMES & STORAGE KEYS
-    // =========================================================================
-    const STORAGE_RECIPES = 'whisked_recipes_v2';
-    const STORAGE_TIMERS = 'whisked_timers_v2';
-    const STORAGE_REMINDERS = 'whisked_reminders_v2';
-    const STORAGE_THEME = 'whisked_theme_v2';
-    const STORAGE_SOUND_MODE = 'whisked_sound_mode_v2';
-
-    const PRESET_THEMES = {
-      berry: { primary: '#D81B60', secondary: '#8E24AA', bg: '#FFF5F8' },
-      matcha: { primary: '#2E7D32', secondary: '#00897B', bg: '#F2FBF7' },
-      lemon: { primary: '#F57C00', secondary: '#E65100', bg: '#FFFDF2' },
-      cocoa: { primary: '#F06292', secondary: '#BA68C8', bg: '#1E152A' }
-    };
-
-    const DEFAULT_RECIPES = [
+    // =========================================================
+    // 1. STATE & PRESET DATA
+    // =========================================================
+    const PRESET_THEMES = [
       {
-        id: 'rec_1',
+        name: 'Berry Whisk',
+        primary: '#ec4899',
+        secondary: '#9333ea',
+        bg: '#fdf2f8',
+        card: '#ffffff',
+        text: '#4a1d3f',
+        border: '#fbcfe8'
+      },
+      {
+        name: 'Lavender Dream',
+        primary: '#a855f7',
+        secondary: '#ec4899',
+        bg: '#faf5ff',
+        card: '#ffffff',
+        text: '#3b0764',
+        border: '#e9d5ff'
+      },
+      {
+        name: 'Matcha Cream',
+        primary: '#10b981',
+        secondary: '#059669',
+        bg: '#ecfdf5',
+        card: '#ffffff',
+        text: '#064e3b',
+        border: '#a7f3d0'
+      },
+      {
+        name: 'Peach Cobbler',
+        primary: '#f97316',
+        secondary: '#ec4899',
+        bg: '#fff7ed',
+        card: '#ffffff',
+        text: '#7c2d12',
+        border: '#fed7aa'
+      }
+    ];
+
+    const SAMPLE_RECIPES = [
+      {
+        id: 'rec_sample_1',
         title: 'Bakery-Style Brown Butter Chocolate Chip Cookies',
         url: 'https://www.youtube.com/watch?v=rEdl2Uetpvo',
         category: 'Cookies',
         difficulty: 'Beginner',
         bakeMins: 12,
-        notes: '1 cup unsalted butter (browned)\n3/4 cup dark brown sugar\n1/2 cup granulated sugar\n2 large eggs + 1 egg yolk\n2 1/4 cups all-purpose flour\n1 1/2 cups dark chocolate chunks\nBake at 350°F (175°C) for 11-12 minutes',
-        checkedItems: [0, 1]
-      },
-      {
-        id: 'rec_2',
-        title: 'Fluffy Strawberry Whipped Cream Sponge Cake',
-        url: 'https://www.tiktok.com/@baking/video/7200000000000000001',
-        category: 'Cakes & Cupcakes',
-        difficulty: 'Intermediate',
-        bakeMins: 28,
-        notes: '4 large eggs (room temp)\n2/3 cup caster sugar\n1 cup cake flour (sifted)\n3 tbsp melted butter + 2 tbsp milk\n1 1/2 cups heavy whipping cream\nFresh sliced strawberries\nBake at 340°F for 25-28 mins',
+        notes: '1 cup unsalted butter (browned)\n3/4 cup dark brown sugar\n1/2 cup granulated sugar\n2 large eggs + 1 egg yolk\n2 1/4 cups all-purpose flour\n1 tsp baking soda & 1/2 tsp sea salt\n2 cups chopped dark chocolate\nBake at 350°F (175°C) for 11-12 mins',
         checkedItems: []
       },
       {
-        id: 'rec_3',
-        title: 'No-Bake Biscoff Cheesecake Jars',
-        url: 'https://www.instagram.com/reel/C0000000001/',
-        category: 'No-Bake',
-        difficulty: 'Beginner',
-        bakeMins: 15,
-        notes: '12 Lotus Biscoff biscuits (crushed)\n3 tbsp melted butter\n8 oz cream cheese (softened)\n1/3 cup Biscoff spread\n1/2 cup whipped cream\nChill in fridge for at least 2 hours',
-        checkedItems: [0]
+        id: 'rec_sample_2',
+        title: 'Fluffy Strawberry Whipped Cream Sponge Cake',
+        url: 'https://www.youtube.com/shorts/f5k6f0q0q7M',
+        category: 'Cakes & Cupcakes',
+        difficulty: 'Intermediate',
+        bakeMins: 28,
+        notes: '4 room-temp eggs separated\n2/3 cup caster sugar\n1 cup cake flour (sifted twice)\n1/4 cup warm milk + 3 tbsp melted butter\n2 cups heavy whipping cream + 2 tbsp powdered sugar\nFresh sliced strawberries for filling',
+        checkedItems: []
       }
     ];
 
     let recipes = [];
     let timers = [];
-    let reminders = [];
     let activeCategory = 'All';
-    let whiskSoundMode = 'manual'; // 'manual' | 'electric'
-    let schedulingRecipeId = null;
-
-    // Audio & Alarm Tracking
-    let activeAlarmInterval = null;
-    let alarmAutoStopTimeout = null;
-    let activeAudioCtx = null;
+    let currentTheme = { ...PRESET_THEMES[0] };
+    let whiskSoundMode = 'manual';
+    let audioCtx = null;
     let activeAudioNodes = [];
-    let ytElectricPlayer = null;
-    let ytElectricReady = false;
-    let ytElectricPlaying = false;
-    let ytPreviewTimeout = null;
-    const ELECTRIC_WHISK_YT_ID = 'Vmc_7JadlTU';
+    let isRinging = false;
+    let ringingTimerIds = new Set();
+    let activeDetailRecipe = null;
+    let activeDetailMode = 'embed';
+    let draftRecipeList = [];
+    let ytElectricWhiskPlayer = null;
+    let ytPlayerReady = false;
 
-    // Initialize YouTube IFrame Player for the Electric Whisk Sound (Vmc_7JadlTU)
-    window.onYouTubeIframeAPIReady = function() {
-      try {
-        ytElectricPlayer = new YT.Player('ytElectricWhiskPlayer', {
-          height: '60',
-          width: '60',
-          videoId: ELECTRIC_WHISK_YT_ID,
-          playerVars: {
-            autoplay: 0,
-            controls: 0,
-            disablekb: 1,
-            fs: 0,
-            loop: 1,
-            playlist: ELECTRIC_WHISK_YT_ID,
-            modestbranding: 1,
-            playsinline: 1,
-            rel: 0
-          },
-          events: {
-            onReady: function(event) {
-              ytElectricReady = true;
-              event.target.setVolume(100);
-            },
-            onStateChange: function(event) {
-              if (event.data === YT.PlayerState.ENDED && (activeAlarmInterval || ytElectricPlaying)) {
-                event.target.seekTo(0);
-                event.target.playVideo();
-              }
-            }
-          }
-        });
-      } catch (e) {
-        ytElectricReady = false;
-      }
-    };
-
-    // =========================================================================
-    // INITIALIZATION
-    // =========================================================================
-    document.addEventListener('DOMContentLoaded', () => {
+    // =========================================================
+    // 2. INITIALIZATION & STORAGE
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
       loadState();
-      applySavedTheme();
-      updateSoundModeUI();
-      checkNotificationStatusUI();
-      updateCategoryPillsUI();
+      applyTheme(currentTheme);
+      setWhiskSoundMode(whiskSoundMode);
+      renderCategoryFilters();
       renderRecipes();
       renderTimers();
-      renderReminders();
+      checkNotificationBanner();
 
-      // Master 1-second tick loop for active timers & scheduled bake reminders
-      setInterval(() => {
-        tickTimers();
-        checkReminders();
-      }, 1000);
+      // Default start reminder time to 30 mins from now
+      const future = new Date(Date.now() + 30 * 60000);
+      const hh = String(future.getHours()).padStart(2, '0');
+      const mm = String(future.getMinutes()).padStart(2, '0');
+      const timeInput = document.getElementById('reminderTimeInput');
+      if (timeInput) timeInput.value = `${hh}:${mm}`;
+
+      setInterval(tickTimers, 1000);
     });
 
     function loadState() {
       try {
-        const savedRecipes = localStorage.getItem(STORAGE_RECIPES);
-        recipes = savedRecipes ? JSON.parse(savedRecipes) : [...DEFAULT_RECIPES];
+        const savedRecipes = localStorage.getItem('whisked_recipes_v2');
+        recipes = savedRecipes ? JSON.parse(savedRecipes) : [...SAMPLE_RECIPES];
+
+        const savedTheme = localStorage.getItem('whisked_theme_v2');
+        if (savedTheme) currentTheme = JSON.parse(savedTheme);
+
+        const savedSound = localStorage.getItem('whisked_sound_v2');
+        if (savedSound) whiskSoundMode = savedSound;
       } catch (e) {
-        recipes = [...DEFAULT_RECIPES];
+        recipes = [...SAMPLE_RECIPES];
       }
+    }
 
+    function saveState() {
       try {
-        const savedTimers = localStorage.getItem(STORAGE_TIMERS);
-        timers = savedTimers ? JSON.parse(savedTimers) : [
-          { id: 'tmr_demo', label: 'Preheat Oven', totalSec: 600, remainingSec: 600, running: false, ringing: false }
-        ];
+        localStorage.setItem('whisked_recipes_v2', JSON.stringify(recipes));
+        localStorage.setItem('whisked_theme_v2', JSON.stringify(currentTheme));
+        localStorage.setItem('whisked_sound_v2', whiskSoundMode);
       } catch (e) {
-        timers = [];
+        console.warn('Could not save to localStorage', e);
       }
-
-      try {
-        const savedReminders = localStorage.getItem(STORAGE_REMINDERS);
-        reminders = savedReminders ? JSON.parse(savedReminders) : [];
-      } catch (e) {
-        reminders = [];
-      }
-
-      try {
-        const savedMode = localStorage.getItem(STORAGE_SOUND_MODE);
-        if (savedMode === 'manual' || savedMode === 'electric') {
-          whiskSoundMode = savedMode;
-        }
-      } catch (e) {}
-    }
-
-    function saveRecipesToStorage() {
-      try { localStorage.setItem(STORAGE_RECIPES, JSON.stringify(recipes)); } catch (e) {}
-    }
-
-    function saveTimersToStorage() {
-      try { localStorage.setItem(STORAGE_TIMERS, JSON.stringify(timers)); } catch (e) {}
-    }
-
-    function saveRemindersToStorage() {
-      try { localStorage.setItem(STORAGE_REMINDERS, JSON.stringify(reminders)); } catch (e) {}
-    }
-
-    // =========================================================================
-    // CUSTOM THEMES & HEX COLOR ENGINE
-    // =========================================================================
-    function isValidHex(hex) {
-      return /^#[0-9A-Fa-f]{6}$/.test(hex);
-    }
-
-    function getLuminance(hex) {
-      const clean = hex.replace('#', '');
-      const r = parseInt(clean.substring(0, 2), 16) / 255;
-      const g = parseInt(clean.substring(2, 4), 16) / 255;
-      const b = parseInt(clean.substring(4, 6), 16) / 255;
-      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    }
-
-    function applyThemeColors(primary, secondary, bg, persist = true) {
-      if (!isValidHex(primary)) primary = '#D81B60';
-      if (!isValidHex(secondary)) secondary = '#8E24AA';
-      if (!isValidHex(bg)) bg = '#FFF5F8';
-
-      const isDark = getLuminance(bg) < 0.35;
-      const cardColor = isDark ? '#2A1E38' : '#FFFFFF';
-      const textColor = isDark ? '#F8EAF6' : '#4A2C40';
-      const softTint = isDark ? '#3B2A4F' : `color-mix(in srgb, ${primary} 12%, ${bg})`;
-      const borderColor = isDark ? '#543C70' : `color-mix(in srgb, ${primary} 28%, ${bg})`;
-
-      const root = document.documentElement;
-      root.style.setProperty('--primary-color', primary);
-      root.style.setProperty('--secondary-color', secondary);
-      root.style.setProperty('--bg-color', bg);
-      root.style.setProperty('--card-color', cardColor);
-      root.style.setProperty('--text-color', textColor);
-      root.style.setProperty('--soft-tint', softTint);
-      root.style.setProperty('--border-color', borderColor);
-
-      // Sync modal inputs if present
-      const pPicker = document.getElementById('primaryPicker');
-      const pHex = document.getElementById('primaryHexInput');
-      const sPicker = document.getElementById('secondaryPicker');
-      const sHex = document.getElementById('secondaryHexInput');
-      const bPicker = document.getElementById('bgPicker');
-      const bHex = document.getElementById('bgHexInput');
-
-      if (pPicker) pPicker.value = primary;
-      if (pHex) pHex.value = primary.toUpperCase();
-      if (sPicker) sPicker.value = secondary;
-      if (sHex) sHex.value = secondary.toUpperCase();
-      if (bPicker) bPicker.value = bg;
-      if (bHex) bHex.value = bg.toUpperCase();
-
-      if (persist) {
-        try {
-          localStorage.setItem(STORAGE_THEME, JSON.stringify({ primary, secondary, bg }));
-        } catch (e) {}
-      }
-      updateSoundModeUI();
-      updateCategoryPillsUI();
-    }
-
-    function applySavedTheme() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_THEME));
-        if (saved && saved.primary && saved.secondary && saved.bg) {
-          applyThemeColors(saved.primary, saved.secondary, saved.bg, false);
-          return;
-        }
-      } catch (e) {}
-      applyThemeColors(PRESET_THEMES.berry.primary, PRESET_THEMES.berry.secondary, PRESET_THEMES.berry.bg, false);
-    }
-
-    function applyPresetTheme(presetKey) {
-      const preset = PRESET_THEMES[presetKey] || PRESET_THEMES.berry;
-      applyThemeColors(preset.primary, preset.secondary, preset.bg, true);
-      showToast('🎨 Theme updated!');
-    }
-
-    function openThemeModal() {
-      document.getElementById('themeModal').classList.remove('hidden');
-    }
-
-    function closeThemeModal() {
-      document.getElementById('themeModal').classList.add('hidden');
-    }
-
-    function syncHexFromPicker(which) {
-      const val = document.getElementById(`${which}Picker`).value.toUpperCase();
-      document.getElementById(`${which}HexInput`).value = val;
-      applyCurrentInputsTheme();
-    }
-
-    function syncPickerFromHex(which) {
-      let val = document.getElementById(`${which}HexInput`).value.trim();
-      if (!val.startsWith('#')) val = '#' + val;
-      if (isValidHex(val)) {
-        document.getElementById(`${which}Picker`).value = val;
-        applyCurrentInputsTheme();
-      }
-    }
-
-    function applyCurrentInputsTheme() {
-      const p = document.getElementById('primaryPicker').value;
-      const s = document.getElementById('secondaryPicker').value;
-      const b = document.getElementById('bgPicker').value;
-      applyThemeColors(p, s, b, true);
-    }
-
-    // =========================================================================
-    // NOTIFICATIONS & IN-APP ALERTS
-    // =========================================================================
-    function checkNotificationStatusUI() {
-      const banner = document.getElementById('notifBanner');
-      const bannerText = document.getElementById('notifBannerText');
-      const allowBtn = document.getElementById('bannerAllowBtn');
-
-      if (!('Notification' in window)) {
-        bannerText.textContent = 'In-app whisking alerts & popups are active! (System notifications unsupported in this preview frame.)';
-        allowBtn.classList.add('hidden');
-        return;
-      }
-
-      if (Notification.permission === 'granted') {
-        banner.classList.add('hidden');
-      } else if (Notification.permission === 'denied') {
-        bannerText.textContent = 'Browser notifications are blocked—Whisked will still show loud in-app popups & whisking alarms!';
-        allowBtn.textContent = 'Blocked in Browser';
-        allowBtn.disabled = true;
-        allowBtn.classList.add('opacity-60', 'cursor-not-allowed');
-      }
-    }
-
-    async function requestNotificationPermission() {
-      if (!('Notification' in window)) {
-        showToast('🔔 In-app baking alerts are ready!');
-        return;
-      }
-      try {
-        const perm = await Notification.requestPermission();
-        checkNotificationStatusUI();
-        if (perm === 'granted') {
-          showToast('🎉 Baking notifications enabled!');
-          new Notification('Whisked is Ready!', {
-            body: 'We will alert you when your timers finish or it is time to bake.'
-          });
-        } else {
-          showToast('In-app popup alerts & whisking sounds will still alert you!');
-        }
-      } catch (e) {
-        showToast('In-app baking alerts are active!');
-      }
-    }
-
-    function dismissNotifBanner() {
-      document.getElementById('notifBanner').classList.add('hidden');
-    }
-
-    function testNotificationAlert() {
-      triggerAlert('Test Baking Alert!', 'Your whisk alarm and notification popup are working properly.');
-    }
-
-    function triggerAlert(title, message) {
-      // Show prominent in-app popup with STOP ALARM button
-      document.getElementById('alarmPopupTitle').textContent = title;
-      document.getElementById('alarmPopupBody').textContent = message;
-      document.getElementById('alarmPopup').classList.remove('hidden');
-
-      // Start looping whisk sound
-      startWhiskAlarmLoop();
-
-      // Send OS/browser notification if permitted
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification(title, { body: message });
-        } catch (e) {}
-      }
-    }
-
-    function dismissAlarmPopup() {
-      stopAllAudioAndAlarms(true);
-    }
-
-    // =========================================================================
-    // WHISKING SOUND SYNTHESIZER & YOUTUBE ELECTRIC WHISK ENGINE
-    // =========================================================================
-    function setWhiskSoundMode(mode) {
-      whiskSoundMode = mode;
-      try { localStorage.setItem(STORAGE_SOUND_MODE, mode); } catch (e) {}
-      updateSoundModeUI();
-      previewWhiskSound();
-    }
-
-    function updateSoundModeUI() {
-      const manualBtn = document.getElementById('soundBtnManual');
-      const electricBtn = document.getElementById('soundBtnElectric');
-      if (!manualBtn || !electricBtn) return;
-
-      if (whiskSoundMode === 'manual') {
-        manualBtn.style.background = 'linear-gradient(135deg, var(--primary-color), var(--secondary-color))';
-        manualBtn.style.color = '#FFFFFF';
-        electricBtn.style.background = 'transparent';
-        electricBtn.style.color = 'var(--text-color)';
-      } else {
-        electricBtn.style.background = 'linear-gradient(135deg, var(--primary-color), var(--secondary-color))';
-        electricBtn.style.color = '#FFFFFF';
-        manualBtn.style.background = 'transparent';
-        manualBtn.style.color = 'var(--text-color)';
-      }
-    }
-
-    function previewWhiskSound() {
-      stopAllAudioAndAlarms(false);
-      playWhiskSound(whiskSoundMode, 4.5, false);
-      showToast(whiskSoundMode === 'manual'
-        ? '🥣 Playing Manual Hand Whisk sound!'
-        : '⚡ Playing Electric Blender-Whisk sound!');
-    }
-
-    function stopAllAudioAndAlarms(clearRingingUI = true) {
-      if (activeAlarmInterval) {
-        clearInterval(activeAlarmInterval);
-        activeAlarmInterval = null;
-      }
-      if (alarmAutoStopTimeout) {
-        clearTimeout(alarmAutoStopTimeout);
-        alarmAutoStopTimeout = null;
-      }
-      if (ytPreviewTimeout) {
-        clearTimeout(ytPreviewTimeout);
-        ytPreviewTimeout = null;
-      }
-
-      ytElectricPlaying = false;
-      if (ytElectricReady && ytElectricPlayer) {
-        try {
-          ytElectricPlayer.pauseVideo();
-          ytElectricPlayer.seekTo(0, true);
-        } catch (e) {}
-      }
-
-      activeAudioNodes.forEach(node => {
-        try {
-          if (typeof node.stop === 'function') node.stop(0);
-        } catch (e) {}
-        try {
-          if (typeof node.disconnect === 'function') node.disconnect();
-        } catch (e) {}
-      });
-      activeAudioNodes = [];
-
-      if (activeAudioCtx) {
-        try {
-          activeAudioCtx.close();
-        } catch (e) {}
-        activeAudioCtx = null;
-      }
-
-      if (clearRingingUI) {
-        let hadRinging = false;
-        timers.forEach(t => {
-          if (t.ringing) {
-            t.ringing = false;
-            hadRinging = true;
-          }
-        });
-        if (hadRinging) renderTimers();
-        document.getElementById('alarmPopup').classList.add('hidden');
-      }
-    }
-
-    function createPinkBrownNoiseBuffer(ctx, durationSec) {
-      const sampleRate = ctx.sampleRate;
-      const length = Math.max(1, Math.floor(sampleRate * durationSec));
-      const buffer = ctx.createBuffer(1, length, sampleRate);
-      const data = buffer.getChannelData(0);
-      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-      for (let i = 0; i < length; i++) {
-        const white = Math.random() * 2 - 1;
-        b0 = 0.99886 * b0 + white * 0.0555179;
-        b1 = 0.99332 * b1 + white * 0.0750759;
-        b2 = 0.96900 * b2 + white * 0.1538520;
-        b3 = 0.86650 * b3 + white * 0.3104856;
-        b4 = 0.55000 * b4 + white * 0.5329522;
-        b5 = -0.7616 * b5 - white * 0.0168980;
-        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.06;
-        b6 = white * 0.115926;
-      }
-      return buffer;
-    }
-
-    function playWhiskSound(mode = whiskSoundMode, durationSec = 2.6, isLoopingAlarm = false) {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!activeAudioCtx || activeAudioCtx.state === 'closed') {
-          activeAudioCtx = new AudioCtx();
-        }
-        const ctx = activeAudioCtx;
-        if (ctx.state === 'suspended') ctx.resume();
-        const now = ctx.currentTime;
-
-        if (mode === 'manual') {
-          const strokeInterval = 0.31;
-          const strokes = Math.max(3, Math.floor(durationSec / strokeInterval));
-          const noiseBuffer = createPinkBrownNoiseBuffer(ctx, 0.28);
-
-          for (let i = 0; i < strokes; i++) {
-            const t = now + i * strokeInterval;
-
-            const swishSrc = ctx.createBufferSource();
-            swishSrc.buffer = noiseBuffer;
-
-            const bp = ctx.createBiquadFilter();
-            bp.type = 'bandpass';
-            bp.Q.setValueAtTime(1.9, t);
-            bp.frequency.setValueAtTime(340, t);
-            bp.frequency.exponentialRampToValueAtTime(1180 + (i % 2) * 180, t + 0.11);
-            bp.frequency.exponentialRampToValueAtTime(420, t + 0.24);
-
-            const swishGain = ctx.createGain();
-            swishGain.gain.setValueAtTime(0.001, t);
-            swishGain.gain.linearRampToValueAtTime(0.55, t + 0.08);
-            swishGain.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
-
-            swishSrc.connect(bp);
-            bp.connect(swishGain);
-            swishGain.connect(ctx.destination);
-            swishSrc.start(t);
-            swishSrc.stop(t + 0.26);
-            activeAudioNodes.push(swishSrc);
-
-            const clinkTime = t + 0.095;
-            const partials = i % 2 === 0 ? [2420, 3860, 5240] : [2580, 4050, 5480];
-            partials.forEach((freq, pIdx) => {
-              const osc = ctx.createOscillator();
-              const clinkGain = ctx.createGain();
-              osc.type = 'sine';
-              osc.frequency.setValueAtTime(freq, clinkTime);
-
-              const peak = pIdx === 0 ? 0.09 : pIdx === 1 ? 0.055 : 0.03;
-              clinkGain.gain.setValueAtTime(0.0001, clinkTime);
-              clinkGain.gain.linearRampToValueAtTime(peak, clinkTime + 0.002);
-              clinkGain.gain.exponentialRampToValueAtTime(0.0001, clinkTime + 0.027);
-
-              osc.connect(clinkGain);
-              clinkGain.connect(ctx.destination);
-              osc.start(clinkTime);
-              osc.stop(clinkTime + 0.03);
-              activeAudioNodes.push(osc);
-            });
-          }
-        } else {
-          let ytStarted = false;
-          if (ytElectricReady && ytElectricPlayer && typeof ytElectricPlayer.playVideo === 'function') {
-            try {
-              ytElectricPlaying = true;
-              ytElectricPlayer.setVolume(100);
-              ytElectricPlayer.seekTo(0, true);
-              ytElectricPlayer.playVideo();
-              ytStarted = true;
-
-              if (!isLoopingAlarm) {
-                if (ytPreviewTimeout) clearTimeout(ytPreviewTimeout);
-                ytPreviewTimeout = setTimeout(() => {
-                  ytElectricPlaying = false;
-                  if (ytElectricPlayer) {
-                    try {
-                      ytElectricPlayer.pauseVideo();
-                      ytElectricPlayer.seekTo(0, true);
-                    } catch (e) {}
-                  }
-                }, durationSec * 1000);
-              }
-            } catch (e) {
-              ytStarted = false;
-            }
-          }
-
-          const synthPeakGain = ytStarted ? 0.12 : 0.28;
-
-          const masterGain = ctx.createGain();
-          masterGain.gain.setValueAtTime(0.001, now);
-          masterGain.gain.linearRampToValueAtTime(synthPeakGain, now + 0.14);
-          masterGain.gain.setValueAtTime(synthPeakGain, Math.max(now + 0.16, now + durationSec - 0.18));
-          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
-          masterGain.connect(ctx.destination);
-
-          const motorFund = ctx.createOscillator();
-          motorFund.type = 'sawtooth';
-          motorFund.frequency.setValueAtTime(145, now);
-          motorFund.frequency.exponentialRampToValueAtTime(196, now + 0.18);
-
-          const motorHarm = ctx.createOscillator();
-          motorHarm.type = 'triangle';
-          motorHarm.frequency.setValueAtTime(290, now);
-          motorHarm.frequency.exponentialRampToValueAtTime(392, now + 0.18);
-
-          const gearBuzz = ctx.createOscillator();
-          gearBuzz.type = 'square';
-          gearBuzz.frequency.setValueAtTime(435, now);
-          gearBuzz.frequency.exponentialRampToValueAtTime(588, now + 0.18);
-
-          const gearGain = ctx.createGain();
-          gearGain.gain.setValueAtTime(0.16, now);
-
-          const rpmLfo = ctx.createOscillator();
-          const rpmLfoGain = ctx.createGain();
-          rpmLfo.type = 'sine';
-          rpmLfo.frequency.setValueAtTime(5.2, now);
-          rpmLfoGain.gain.setValueAtTime(6.0, now);
-          rpmLfo.connect(rpmLfoGain);
-          rpmLfoGain.connect(motorFund.frequency);
-          rpmLfoGain.connect(motorHarm.frequency);
-          rpmLfoGain.connect(gearBuzz.frequency);
-
-          const motorFilter = ctx.createBiquadFilter();
-          motorFilter.type = 'lowpass';
-          motorFilter.frequency.setValueAtTime(1250, now);
-
-          const motorGain = ctx.createGain();
-          motorGain.gain.setValueAtTime(0.48, now);
-
-          motorFund.connect(motorFilter);
-          motorHarm.connect(motorFilter);
-          gearBuzz.connect(gearGain);
-          gearGain.connect(motorFilter);
-          motorFilter.connect(motorGain);
-          motorGain.connect(masterGain);
-
-          const turbBuffer = createPinkBrownNoiseBuffer(ctx, durationSec + 0.1);
-          const turbSrc = ctx.createBufferSource();
-          turbSrc.buffer = turbBuffer;
-
-          const turbBandpass = ctx.createBiquadFilter();
-          turbBandpass.type = 'bandpass';
-          turbBandpass.frequency.setValueAtTime(1250, now);
-          turbBandpass.Q.setValueAtTime(1.1, now);
-
-          const beaterGate = ctx.createGain();
-          beaterGate.gain.setValueAtTime(0.55, now);
-
-          const beaterLfo = ctx.createOscillator();
-          const beaterLfoGain = ctx.createGain();
-          beaterLfo.type = 'sine';
-          beaterLfo.frequency.setValueAtTime(35, now);
-          beaterLfoGain.gain.setValueAtTime(0.45, now);
-
-          beaterLfo.connect(beaterLfoGain);
-          beaterLfoGain.connect(beaterGate.gain);
-
-          turbSrc.connect(turbBandpass);
-          turbBandpass.connect(beaterGate);
-          beaterGate.connect(masterGain);
-
-          motorFund.start(now);
-          motorHarm.start(now);
-          gearBuzz.start(now);
-          rpmLfo.start(now);
-          turbSrc.start(now);
-          beaterLfo.start(now);
-
-          motorFund.stop(now + durationSec);
-          motorHarm.stop(now + durationSec);
-          gearBuzz.stop(now + durationSec);
-          rpmLfo.stop(now + durationSec);
-          turbSrc.stop(now + durationSec);
-          beaterLfo.stop(now + durationSec);
-
-          activeAudioNodes.push(motorFund, motorHarm, gearBuzz, rpmLfo, turbSrc, beaterLfo);
-        }
-      } catch (err) {}
-    }
-
-    function startWhiskAlarmLoop() {
-      stopAllAudioAndAlarms(false);
-      playWhiskSound(whiskSoundMode, 2.5, true);
-
-      if (whiskSoundMode === 'manual') {
-        activeAlarmInterval = setInterval(() => {
-          playWhiskSound('manual', 2.5, true);
-        }, 2700);
-      } else {
-        activeAlarmInterval = setInterval(() => {
-          playWhiskSound('electric', 2.5, true);
-        }, 2400);
-      }
-
-      alarmAutoStopTimeout = setTimeout(() => {
-        stopAllAudioAndAlarms(true);
-      }, 60000);
-    }
-
-    // =========================================================================
-    // UNIVERSAL VIDEO PLATFORM PARSER (ANY PLATFORM)
-    // =========================================================================
-    function parseVideoLink(url) {
-      if (!url) {
-        return { platform: 'Web Link', icon: 'fa-solid fa-link', color: '#8E24AA', embedType: 'web', embedUrl: '', thumbUrl: '' };
-      }
-      let cleanUrl = url.trim();
-      if (!/^https?:\/\//i.test(cleanUrl)) {
-        cleanUrl = 'https://' + cleanUrl;
-      }
-
-      let parsedUrl = null;
-      let hostname = '';
-      try {
-        parsedUrl = new URL(cleanUrl);
-        hostname = parsedUrl.hostname.replace(/^(www\.|m\.|mobile\.)/, '').toLowerCase();
-      } catch (e) {
-        hostname = 'web';
-      }
-
-      // 1. Direct MP4 / WebM / OGG / MOV video files
-      if (/\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(cleanUrl)) {
-        return {
-          platform: 'Direct Video',
-          icon: 'fa-solid fa-film',
-          color: '#D81B60',
-          embedType: 'video',
-          embedUrl: cleanUrl,
-          thumbUrl: ''
-        };
-      }
-
-      // 2. YouTube (watch, shorts, live, youtu.be, embed, v/, mobile, music, playlists)
-      if (hostname.includes('youtube.com') || hostname === 'youtu.be' || hostname.includes('youtube-nocookie.com')) {
-        let vidId = null;
-        if (parsedUrl) {
-          vidId = parsedUrl.searchParams.get('v');
-          if (!vidId) {
-            const pathMatch = parsedUrl.pathname.match(/^\/(?:shorts|embed|v|live|watch)\/([a-zA-Z0-9_-]{11})/);
-            if (pathMatch) vidId = pathMatch[1];
-          }
-          if (!vidId && hostname === 'youtu.be') {
-            const shortMatch = parsedUrl.pathname.match(/^\/([a-zA-Z0-9_-]{11})/);
-            if (shortMatch) vidId = shortMatch[1];
-          }
-        }
-        if (!vidId) {
-          const fallbackMatch = cleanUrl.match(/(?:v=|\/shorts\/|\/embed\/|\/live\/|\/v\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-          if (fallbackMatch) vidId = fallbackMatch[1];
-        }
-
-        const listId = parsedUrl ? parsedUrl.searchParams.get('list') : null;
-
-        if (vidId) {
-          return {
-            platform: 'YouTube',
-            icon: 'fa-brands fa-youtube',
-            color: '#FF0000',
-            embedType: 'iframe',
-            embedUrl: `https://www.youtube.com/embed/${vidId}?rel=0&playsinline=1`,
-            thumbUrl: `https://img.youtube.com/vi/${vidId}/hqdefault.jpg`
-          };
-        } else if (listId) {
-          return {
-            platform: 'YouTube Playlist',
-            icon: 'fa-brands fa-youtube',
-            color: '#FF0000',
-            embedType: 'iframe',
-            embedUrl: `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(listId)}`,
-            thumbUrl: ''
-          };
-        }
-      }
-
-      // 3. Vimeo
-      const vimeoMatch = cleanUrl.match(/vimeo\.com\/(?:video\/|channels\/[^/]+\/|groups\/[^/]+\/videos\/)?(\d+)/);
-      if (vimeoMatch) {
-        return {
-          platform: 'Vimeo',
-          icon: 'fa-brands fa-vimeo-v',
-          color: '#1AB7EA',
-          embedType: 'iframe',
-          embedUrl: `https://player.vimeo.com/video/${vimeoMatch[1]}`,
-          thumbUrl: ''
-        };
-      }
-
-      // 4. TikTok
-      if (hostname.includes('tiktok.com')) {
-        const tkMatch = cleanUrl.match(/\/(?:video|v|photo)\/(\d+)/);
-        return {
-          platform: 'TikTok',
-          icon: 'fa-brands fa-tiktok',
-          color: '#111111',
-          embedType: tkMatch ? 'iframe' : 'web',
-          embedUrl: tkMatch ? `https://www.tiktok.com/embed/v2/${tkMatch[1]}` : cleanUrl,
-          thumbUrl: '',
-          tall: true
-        };
-      }
-
-      // 5. Instagram (Reels, Posts, TV)
-      if (hostname.includes('instagram.com')) {
-        const igMatch = cleanUrl.match(/instagram\.com\/(?:reel|reels|p|tv)\/([a-zA-Z0-9_-]+)/);
-        return {
-          platform: 'Instagram',
-          icon: 'fa-brands fa-instagram',
-          color: '#E1306C',
-          embedType: igMatch ? 'iframe' : 'web',
-          embedUrl: igMatch ? `https://www.instagram.com/p/${igMatch[1]}/embed/` : cleanUrl,
-          thumbUrl: '',
-          tall: true
-        };
-      }
-
-      // 6. Facebook
-      if (hostname.includes('facebook.com') || hostname.includes('fb.watch')) {
-        return {
-          platform: 'Facebook',
-          icon: 'fa-brands fa-facebook',
-          color: '#1877F2',
-          embedType: 'iframe',
-          embedUrl: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(cleanUrl)}&show_text=false`,
-          thumbUrl: ''
-        };
-      }
-
-      // 7. Dailymotion
-      const dmMatch = cleanUrl.match(/(?:dailymotion\.com\/video\/|dai\.ly\/)([a-zA-Z0-9]+)/);
-      if (dmMatch) {
-        return {
-          platform: 'Dailymotion',
-          icon: 'fa-solid fa-play-circle',
-          color: '#0066DC',
-          embedType: 'iframe',
-          embedUrl: `https://www.dailymotion.com/embed/video/${dmMatch[1]}`,
-          thumbUrl: ''
-        };
-      }
-
-      // 8. Streamable
-      const streamableMatch = cleanUrl.match(/streamable\.com\/([a-zA-Z0-9]+)/);
-      if (streamableMatch) {
-        return {
-          platform: 'Streamable',
-          icon: 'fa-solid fa-video',
-          color: '#0F90FA',
-          embedType: 'iframe',
-          embedUrl: `https://streamable.com/e/${streamableMatch[1]}`,
-          thumbUrl: ''
-        };
-      }
-
-      // 9. Pinterest
-      if (hostname.includes('pinterest.')) {
-        const pinMatch = cleanUrl.match(/\/pin\/(\d+)/);
-        return {
-          platform: 'Pinterest',
-          icon: 'fa-brands fa-pinterest',
-          color: '#E60023',
-          embedType: pinMatch ? 'iframe' : 'web',
-          embedUrl: pinMatch ? `https://assets.pinterest.com/ext/embed.html?id=${pinMatch[1]}` : cleanUrl,
-          thumbUrl: '',
-          tall: true
-        };
-      }
-
-      // 10. Any other website / food blog / video platform (supports inline frame player)
-      const prettyDomain = hostname.split('.')[0] || 'Web';
-      const capitalized = prettyDomain.charAt(0).toUpperCase() + prettyDomain.slice(1);
-      return {
-        platform: capitalized,
-        icon: 'fa-solid fa-globe',
-        color: '#8E24AA',
-        embedType: 'web',
-        embedUrl: cleanUrl,
-        thumbUrl: ''
-      };
-    }
-
-    // =========================================================================
-    // RECIPES CRUD, RENDERING & UNIVERSAL VIEWER
-    // =========================================================================
-    function openAddRecipeModal(recipeToEdit = null) {
-      document.getElementById('addRecipeModal').classList.remove('hidden');
-      const badge = document.getElementById('detectedPlatformBadge');
-      badge.classList.add('hidden');
-
-      if (recipeToEdit) {
-        document.getElementById('modalFormTitle').textContent = 'Edit Saved Recipe';
-        document.getElementById('editRecipeId').value = recipeToEdit.id;
-        document.getElementById('recipeUrlInput').value = recipeToEdit.url;
-        document.getElementById('recipeTitleInput').value = recipeToEdit.title;
-        document.getElementById('recipeCategoryInput').value = recipeToEdit.category;
-        document.getElementById('recipeDifficultyInput').value = recipeToEdit.difficulty || 'Beginner';
-        document.getElementById('recipeBakeMinsInput').value = recipeToEdit.bakeMins || 20;
-        document.getElementById('recipeNotesInput').value = recipeToEdit.notes || '';
-        previewUrlPlatform();
-      } else {
-        document.getElementById('modalFormTitle').textContent = 'Save Video from Any Platform';
-        document.getElementById('editRecipeId').value = '';
-        document.getElementById('recipeUrlInput').value = '';
-        document.getElementById('recipeTitleInput').value = '';
-        document.getElementById('recipeCategoryInput').value = 'Cakes & Cupcakes';
-        document.getElementById('recipeDifficultyInput').value = 'Beginner';
-        document.getElementById('recipeBakeMinsInput').value = 25;
-        document.getElementById('recipeNotesInput').value = '';
-      }
-    }
-
-    function closeAddRecipeModal() {
-      document.getElementById('addRecipeModal').classList.add('hidden');
-    }
-
-    async function pasteFromClipboard() {
-      try {
-        if (navigator.clipboard && navigator.clipboard.readText) {
-          const text = await navigator.clipboard.readText();
-          if (text) {
-            document.getElementById('recipeUrlInput').value = text.trim();
-            previewUrlPlatform();
-            showToast('📋 Pasted link from clipboard!');
-            return;
-          }
-        }
-      } catch (e) {}
-      document.getElementById('recipeUrlInput').focus();
-      showToast('Press Ctrl+V (or tap Paste) in the link box!');
-    }
-
-    function previewUrlPlatform() {
-      const urlVal = document.getElementById('recipeUrlInput').value.trim();
-      const badge = document.getElementById('detectedPlatformBadge');
-      if (!urlVal) {
-        badge.classList.add('hidden');
-        return;
-      }
-      const meta = parseVideoLink(urlVal);
-      badge.innerHTML = `<i class="${meta.icon}"></i> <span>Detected platform: <strong>${meta.platform}</strong> (Plays right inside Whisked!)</span>`;
-      badge.classList.remove('hidden');
-    }
-
-    function handleSaveRecipe(event) {
-      event.preventDefault();
-      const editId = document.getElementById('editRecipeId').value;
-      let url = document.getElementById('recipeUrlInput').value.trim();
-      if (url && !/^https?:\/\//i.test(url)) {
-        url = 'https://' + url;
-      }
-      const title = document.getElementById('recipeTitleInput').value.trim();
-      const category = document.getElementById('recipeCategoryInput').value;
-      const difficulty = document.getElementById('recipeDifficultyInput').value;
-      const bakeMins = Math.max(1, parseInt(document.getElementById('recipeBakeMinsInput').value, 10) || 20);
-      const notes = document.getElementById('recipeNotesInput').value.trim();
-
-      if (editId) {
-        const idx = recipes.findIndex(r => r.id === editId);
-        if (idx !== -1) {
-          recipes[idx] = { ...recipes[idx], url, title, category, difficulty, bakeMins, notes };
-          showToast('✨ Recipe updated!');
-        }
-      } else {
-        recipes.unshift({
-          id: 'rec_' + Date.now(),
-          url,
-          title,
-          category,
-          difficulty,
-          bakeMins,
-          notes,
-          checkedItems: []
-        });
-        showToast('🧁 Saved to your Whisked recipe book!');
-      }
-
-      saveRecipesToStorage();
-      closeAddRecipeModal();
-      renderRecipes();
-    }
-
-    function deleteRecipe(id) {
-      recipes = recipes.filter(r => r.id !== id);
-      saveRecipesToStorage();
-      renderRecipes();
-      showToast('Recipe removed.');
-    }
-
-    function setCategoryFilter(cat) {
-      activeCategory = cat;
-      updateCategoryPillsUI();
-      renderRecipes();
-    }
-
-    function updateCategoryPillsUI() {
-      document.querySelectorAll('.cat-pill').forEach(btn => {
-        const isSelected = btn.getAttribute('data-cat') === activeCategory;
-        if (isSelected) {
-          btn.style.background = 'linear-gradient(135deg, var(--primary-color), var(--secondary-color))';
-          btn.style.color = '#FFFFFF';
-          btn.style.border = '1px solid transparent';
-        } else {
-          btn.style.background = 'var(--card-color)';
-          btn.style.color = 'var(--text-color)';
-          btn.style.border = '1px solid var(--border-color)';
-        }
-      });
     }
 
     function escapeHtml(str) {
@@ -1727,38 +726,320 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold text-white brand-gradient shadow-xl mb-2 transition-all';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    // =========================================================
+    // 3. CUSTOM THEMES & HEX STUDIO
+    // =========================================================
+    function applyTheme(theme) {
+      currentTheme = { ...theme };
+      const root = document.documentElement;
+      root.style.setProperty('--primary-color', theme.primary);
+      root.style.setProperty('--secondary-color', theme.secondary);
+      root.style.setProperty('--bg-color', theme.bg);
+      root.style.setProperty('--card-color', theme.card || '#ffffff');
+      root.style.setProperty('--text-color', theme.text || '#3b0764');
+      root.style.setProperty('--border-color', theme.border || '#fbcfe8');
+      saveState();
+    }
+
+    function openThemeModal() {
+      const grid = document.getElementById('presetThemesGrid');
+      grid.innerHTML = PRESET_THEMES.map((t, idx) => `
+        <button type="button" onclick="selectPresetTheme(${idx})"
+          class="p-2.5 rounded-2xl border text-left flex items-center gap-2.5 hover:opacity-90 transition"
+          style="background-color: ${t.bg}; border-color: ${t.border}; color: ${t.text};">
+          <span class="w-6 h-6 rounded-full shrink-0 shadow-sm" style="background: linear-gradient(135deg, ${t.primary}, ${t.secondary});"></span>
+          <span class="text-xs font-extrabold">${t.name}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('primaryColorPicker').value = currentTheme.primary;
+      document.getElementById('primaryHexInput').value = currentTheme.primary;
+      document.getElementById('secondaryColorPicker').value = currentTheme.secondary;
+      document.getElementById('secondaryHexInput').value = currentTheme.secondary;
+      document.getElementById('bgColorPicker').value = currentTheme.bg;
+      document.getElementById('bgHexInput').value = currentTheme.bg;
+
+      document.getElementById('themeModal').classList.remove('hidden');
+    }
+
+    function closeThemeModal() {
+      document.getElementById('themeModal').classList.add('hidden');
+    }
+
+    function selectPresetTheme(index) {
+      const t = PRESET_THEMES[index];
+      if (!t) return;
+      applyTheme(t);
+      openThemeModal();
+      showToast(`🎨 Switched to ${t.name} theme!`);
+    }
+
+    function syncHexInput(type, hexVal) {
+      if (type === 'primary') document.getElementById('primaryHexInput').value = hexVal;
+      if (type === 'secondary') document.getElementById('secondaryHexInput').value = hexVal;
+      if (type === 'bg') document.getElementById('bgHexInput').value = hexVal;
+      applyCustomHexFromInput();
+    }
+
+    function applyCustomHexFromInput() {
+      const isValidHex = (h) => /^#[0-9A-Fa-f]{6}$/.test(h);
+      let p = document.getElementById('primaryHexInput').value.trim();
+      let s = document.getElementById('secondaryHexInput').value.trim();
+      let b = document.getElementById('bgHexInput').value.trim();
+      if (!p.startsWith('#')) p = '#' + p;
+      if (!s.startsWith('#')) s = '#' + s;
+      if (!b.startsWith('#')) b = '#' + b;
+
+      if (isValidHex(p)) {
+        currentTheme.primary = p;
+        document.getElementById('primaryColorPicker').value = p;
+      }
+      if (isValidHex(s)) {
+        currentTheme.secondary = s;
+        document.getElementById('secondaryColorPicker').value = s;
+      }
+      if (isValidHex(b)) {
+        currentTheme.bg = b;
+        currentTheme.border = b;
+        document.getElementById('bgColorPicker').value = b;
+      }
+      applyTheme(currentTheme);
+    }
+
+    // =========================================================
+    // 4. UNIVERSAL VIDEO LINK PARSER (ALL PLATFORMS)
+    // =========================================================
+    function parseVideoLink(rawUrl) {
+      const urlStr = (rawUrl || '').trim();
+      try {
+        const u = new URL(urlStr);
+        const host = u.hostname.replace(/^www\./, '').toLowerCase();
+
+        // 1. YouTube (watch, shorts, youtu.be, live, embed, music.youtube)
+        if (host.includes('youtube.com') || host.includes('youtube-nocookie.com') || host === 'youtu.be') {
+          let videoId = '';
+          if (host === 'youtu.be') {
+            videoId = u.pathname.slice(1).split('/')[0];
+          } else if (u.pathname.startsWith('/shorts/')) {
+            videoId = u.pathname.split('/')[2];
+          } else if (u.pathname.startsWith('/live/')) {
+            videoId = u.pathname.split('/')[2];
+          } else if (u.pathname.startsWith('/embed/')) {
+            videoId = u.pathname.split('/')[2];
+          } else {
+            videoId = u.searchParams.get('v') || '';
+          }
+          if (videoId) {
+            return {
+              platform: 'YouTube',
+              icon: 'fa-brands fa-youtube',
+              embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&playsinline=1&modestbranding=1`,
+              fullUrl: urlStr,
+              isDirectVideo: false
+            };
+          }
+        }
+
+        // 2. TikTok
+        if (host.includes('tiktok.com')) {
+          const match = u.pathname.match(/\/video\/(\d+)/);
+          const embedUrl = match ? `https://www.tiktok.com/embed/v2/${match[1]}` : urlStr;
+          return {
+            platform: 'TikTok',
+            icon: 'fa-brands fa-tiktok',
+            embedUrl,
+            fullUrl: urlStr,
+            isDirectVideo: false
+          };
+        }
+
+        // 3. Instagram (Reels, Posts, TV)
+        if (host.includes('instagram.com')) {
+          const cleanPath = u.pathname.replace(/\/$/, '');
+          const embedUrl = (cleanPath.includes('/reel/') || cleanPath.includes('/reels/') || cleanPath.includes('/p/') || cleanPath.includes('/tv/'))
+            ? `https://www.instagram.com${cleanPath.replace('/reels/', '/reel/')}/embed/`
+            : urlStr;
+          return {
+            platform: 'Instagram',
+            icon: 'fa-brands fa-instagram',
+            embedUrl,
+            fullUrl: urlStr,
+            isDirectVideo: false
+          };
+        }
+
+        // 4. Vimeo
+        if (host.includes('vimeo.com')) {
+          const match = u.pathname.match(/\/(\d+)/);
+          return {
+            platform: 'Vimeo',
+            icon: 'fa-brands fa-vimeo-v',
+            embedUrl: match ? `https://player.vimeo.com/video/${match[1]}` : urlStr,
+            fullUrl: urlStr,
+            isDirectVideo: false
+          };
+        }
+
+        // 5. Facebook & fb.watch
+        if (host.includes('facebook.com') || host === 'fb.watch') {
+          return {
+            platform: 'Facebook',
+            icon: 'fa-brands fa-facebook',
+            embedUrl: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(urlStr)}&show_text=false`,
+            fullUrl: urlStr,
+            isDirectVideo: false
+          };
+        }
+
+        // 6. Dailymotion & dai.ly
+        if (host.includes('dailymotion.com') || host === 'dai.ly') {
+          const idMatch = host === 'dai.ly'
+            ? u.pathname.slice(1).split('/')[0]
+            : (u.pathname.match(/\/video\/([a-zA-Z0-9]+)/) || [])[1];
+          return {
+            platform: 'Dailymotion',
+            icon: 'fa-solid fa-video',
+            embedUrl: idMatch ? `https://www.dailymotion.com/embed/video/${idMatch}` : urlStr,
+            fullUrl: urlStr,
+            isDirectVideo: false
+          };
+        }
+
+        // 7. Pinterest
+        if (host.includes('pinterest.')) {
+          const pinMatch = u.pathname.match(/\/pin\/(\d+)/);
+          return {
+            platform: 'Pinterest',
+            icon: 'fa-brands fa-pinterest',
+            embedUrl: pinMatch ? `https://assets.pinterest.com/ext/embed.html?id=${pinMatch[1]}` : urlStr,
+            fullUrl: urlStr,
+            isDirectVideo: false
+          };
+        }
+
+        // 8. Streamable
+        if (host.includes('streamable.com')) {
+          const code = u.pathname.replace(/^\//, '').split('/')[0];
+          return {
+            platform: 'Streamable',
+            icon: 'fa-solid fa-play-circle',
+            embedUrl: code ? `https://streamable.com/e/${code}` : urlStr,
+            fullUrl: urlStr,
+            isDirectVideo: false
+          };
+        }
+
+        // 9. Reddit
+        if (host.includes('reddit.com') || host === 'redd.it') {
+          const embedUrl = host.includes('reddit.com')
+            ? `https://www.redditmedia.com${u.pathname}?ref_source=embed&ref=share&embed=true`
+            : urlStr;
+          return {
+            platform: 'Reddit',
+            icon: 'fa-brands fa-reddit',
+            embedUrl,
+            fullUrl: urlStr,
+            isDirectVideo: false
+          };
+        }
+
+        // 10. Direct Video File (.mp4, .webm, .ogg, .mov, .m4v)
+        if (/\.(mp4|webm|ogg|mov|m4v)(\?.*)?$/i.test(u.pathname)) {
+          return {
+            platform: 'Direct Video',
+            icon: 'fa-solid fa-film',
+            embedUrl: urlStr,
+            fullUrl: urlStr,
+            isDirectVideo: true
+          };
+        }
+
+        // 11. Any Other Web Video Link or Recipe Blog
+        return {
+          platform: host.split('.')[0].replace(/^\w/, c => c.toUpperCase()) || 'Web Video',
+          icon: 'fa-solid fa-globe',
+          embedUrl: urlStr,
+          fullUrl: urlStr,
+          isDirectVideo: false
+        };
+      } catch (e) {
+        return {
+          platform: 'Web Link',
+          icon: 'fa-solid fa-link',
+          embedUrl: urlStr,
+          fullUrl: urlStr,
+          isDirectVideo: false
+        };
+      }
+    }
+
+    // =========================================================
+    // 5. RECIPE LIST & ADD RECIPE MODAL (WITH LIST BUILDER)
+    // =========================================================
+    function renderCategoryFilters() {
+      const categories = ['All', 'Cakes & Cupcakes', 'Cookies', 'Bread & Pastry', 'No-Bake', 'Savory & Cooking'];
+      const bar = document.getElementById('categoryFilterBar');
+      bar.innerHTML = categories.map(cat => {
+        const isActive = activeCategory === cat;
+        return `
+          <button onclick="setActiveCategory('${cat}')"
+            class="px-3 py-1.5 rounded-full text-xs font-extrabold transition ${isActive ? 'text-white brand-gradient shadow-sm' : 'border hover:opacity-85'}"
+            style="${isActive ? '' : 'background-color: var(--bg-color); border-color: var(--border-color);'}">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setActiveCategory(cat) {
+      activeCategory = cat;
+      renderCategoryFilters();
+      renderRecipes();
     }
 
     function renderRecipes() {
       const grid = document.getElementById('recipesGrid');
-      const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const query = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
 
       const filtered = recipes.filter(r => {
         const matchesCat = activeCategory === 'All' || r.category === activeCategory;
-        const meta = parseVideoLink(r.url);
-        const matchesSearch = !query ||
+        const parsed = parseVideoLink(r.url);
+        const matchesQuery = !query ||
           r.title.toLowerCase().includes(query) ||
           r.category.toLowerCase().includes(query) ||
-          meta.platform.toLowerCase().includes(query) ||
-          (r.notes && r.notes.toLowerCase().includes(query));
-        return matchesCat && matchesSearch;
+          (r.notes || '').toLowerCase().includes(query) ||
+          parsed.platform.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
       });
 
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full theme-surface border-2 border-dashed rounded-3xl p-10 text-center space-y-3">
-            <div class="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center text-2xl"
-              style="background-color: var(--soft-tint); color: var(--primary-color);">
-              <i class="fa-solid fa-whisk"></i>
+          <div class="whisk-card rounded-3xl p-8 text-center space-y-3">
+            <div class="w-14 h-14 rounded-full brand-gradient text-white flex items-center justify-center mx-auto text-2xl shadow">
+              <i class="fa-solid fa-cookie-bite"></i>
             </div>
-            <h3 class="font-bold text-lg">No matching recipe videos yet!</h3>
-            <p class="text-sm opacity-75 max-w-md mx-auto">
-              Copy a recipe video link from YouTube, TikTok, Instagram, Pinterest, or any website and click <strong>Paste Video Link</strong> above.
-            </p>
+            <h3 class="text-lg font-extrabold">No recipes found here yet!</h3>
+            <p class="text-xs opacity-75 max-w-sm mx-auto">Paste any recipe video link and add your ingredients or steps checklist to get started.</p>
             <button onclick="openAddRecipeModal()"
-              class="px-5 py-2.5 rounded-2xl text-sm font-bold text-white brand-gradient shadow-soft">
-              + Add Your First Video Link
+              class="px-4 py-2 rounded-full text-xs font-extrabold text-white brand-gradient shadow">
+              + Save Your First Video
             </button>
           </div>
         `;
@@ -1766,490 +1047,753 @@
       }
 
       grid.innerHTML = filtered.map(recipe => {
-        const meta = parseVideoLink(recipe.url);
-        const notesPreview = (recipe.notes || 'No ingredients or notes added yet.')
-          .split('\n')
-          .slice(0, 2)
-          .join(' • ');
-
-        const mediaPreview = meta.thumbUrl
-          ? `<img src="${meta.thumbUrl}" alt="${escapeHtml(recipe.title)}" class="w-full h-44 object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none'">`
-          : `<div class="w-full h-44 flex flex-col items-center justify-center gap-2 px-4 text-center"
-               style="background: linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 18%, var(--bg-color)), color-mix(in srgb, var(--secondary-color) 22%, var(--bg-color)));">
-               <div class="w-12 h-12 rounded-2xl bg-white/90 shadow-sm flex items-center justify-center text-xl" style="color: ${meta.color};">
-                 <i class="${meta.icon}"></i>
-               </div>
-               <span class="text-xs font-bold opacity-85">Saved from ${escapeHtml(meta.platform)}</span>
-             </div>`;
+        const parsed = parseVideoLink(recipe.url);
+        const items = (recipe.notes || '').split('\n').map(s => s.trim()).filter(Boolean);
+        const checkedCount = (recipe.checkedItems || []).length;
 
         return `
-          <article class="theme-surface border rounded-3xl overflow-hidden shadow-soft flex flex-col justify-between group transition hover:-translate-y-1">
-            <div>
-              <!-- Thumbnail / Platform Banner -->
-              <div class="relative overflow-hidden cursor-pointer" onclick="openDetailModal('${recipe.id}')">
-                ${mediaPreview}
-                <div class="absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 shadow-sm" style="color: ${meta.color};">
-                  <i class="${meta.icon}"></i>
-                  <span>${escapeHtml(meta.platform)}</span>
-                </div>
-                <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold text-white brand-gradient shadow-sm">
-                  <i class="fa-regular fa-clock mr-1"></i>${recipe.bakeMins}m
-                </div>
+          <article class="whisk-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-2 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
+                <span class="px-2.5 py-0.5 rounded-full text-white brand-gradient">
+                  <i class="${parsed.icon} mr-1"></i> ${escapeHtml(parsed.platform)}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full" style="background-color: var(--bg-color); color: var(--primary-color);">
+                  ${escapeHtml(recipe.category)}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full" style="background-color: var(--bg-color);">
+                  ⏱️ ${recipe.bakeMins} mins
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full" style="background-color: var(--bg-color);">
+                  📋 ${items.length} ${items.length === 1 ? 'item' : 'items'}${checkedCount > 0 ? ` (${checkedCount} done)` : ''}
+                </span>
               </div>
 
-              <!-- Card Body -->
-              <div class="p-4 space-y-2">
-                <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
-                  <span class="px-2.5 py-0.5 rounded-full" style="background-color: var(--soft-tint); color: var(--secondary-color);">
-                    ${escapeHtml(recipe.category)}
-                  </span>
-                  <span class="opacity-75">${escapeHtml(recipe.difficulty || 'Beginner')}</span>
-                </div>
-
-                <h3 onclick="openDetailModal('${recipe.id}')"
-                  class="font-bold text-base sm:text-lg leading-snug cursor-pointer hover:underline line-clamp-2">
-                  ${escapeHtml(recipe.title)}
-                </h3>
-
-                <p class="text-xs opacity-75 line-clamp-2">
-                  ${escapeHtml(notesPreview)}
-                </p>
-              </div>
+              <h3 class="text-base sm:text-lg font-extrabold leading-snug">${escapeHtml(recipe.title)}</h3>
+              <p class="text-xs opacity-65 truncate">${escapeHtml(recipe.url)}</p>
             </div>
 
-            <!-- Card Action Footer -->
-            <div class="px-4 pb-4 pt-2 flex flex-wrap items-center justify-between gap-2 border-t" style="border-color: var(--border-color);">
-              <div class="flex items-center gap-1.5">
-                <button onclick="openDetailModal('${recipe.id}')"
-                  class="px-3 py-1.5 rounded-xl text-xs font-bold text-white brand-gradient hover:opacity-90 transition">
-                  <i class="fa-solid fa-play mr-1 text-[10px]"></i> Watch / Steps
-                </button>
-                <button onclick="addQuickTimer('${escapeHtml(recipe.title).replace(/'/g, "\\'")}', ${recipe.bakeMins})"
-                  class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition hover:opacity-85"
-                  style="background-color: var(--soft-tint); color: var(--primary-color); border-color: var(--border-color);"
-                  title="Start ${recipe.bakeMins} min bake timer">
-                  <i class="fa-solid fa-hourglass-start"></i> ${recipe.bakeMins}m
-                </button>
-                <button onclick="openScheduleModal('${recipe.id}')"
-                  class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition hover:opacity-85"
-                  style="background-color: var(--bg-color); color: var(--secondary-color); border-color: var(--border-color);"
-                  title="Schedule start reminder">
-                  <i class="fa-solid fa-bell"></i>
-                </button>
-              </div>
-
-              <div class="flex items-center gap-1">
-                <button onclick='openAddRecipeModal(${JSON.stringify(recipe).replace(/'/g, "&#39;")})'
-                  class="p-1.5 rounded-xl opacity-70 hover:opacity-100 transition" title="Edit recipe">
-                  <i class="fa-solid fa-pen text-xs"></i>
-                </button>
-                <button onclick="deleteRecipe('${recipe.id}')"
-                  class="p-1.5 rounded-xl text-rose-500 opacity-75 hover:opacity-100 transition" title="Delete recipe">
-                  <i class="fa-solid fa-trash text-xs"></i>
-                </button>
-              </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="openRecipeDetailModal('${recipe.id}')"
+                class="px-4 py-2.5 rounded-2xl text-xs font-extrabold text-white brand-gradient hover:opacity-95 transition shadow-sm">
+                <i class="fa-solid fa-play mr-1.5"></i> Watch / Steps
+              </button>
+              <button onclick="quickStartRecipeTimer('${recipe.id}')" title="Start ${recipe.bakeMins}m timer"
+                class="w-9 h-9 rounded-2xl border flex items-center justify-center hover:opacity-85 transition"
+                style="background-color: var(--bg-color); border-color: var(--border-color); color: var(--secondary-color);">
+                <i class="fa-solid fa-stopwatch text-xs"></i>
+              </button>
+              <button onclick="deleteRecipe('${recipe.id}')" title="Delete recipe"
+                class="w-9 h-9 rounded-2xl border flex items-center justify-center text-rose-500 hover:bg-rose-50 transition"
+                style="border-color: var(--border-color);">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
             </div>
           </article>
         `;
       }).join('');
     }
 
-    function openDetailModal(recipeId) {
-      const recipe = recipes.find(r => r.id === recipeId);
-      if (!recipe) return;
-
-      const meta = parseVideoLink(recipe.url);
-      document.getElementById('detailBadge').innerHTML = `<i class="${meta.icon} mr-1"></i> ${escapeHtml(meta.platform)} • ${escapeHtml(recipe.category)} • ${recipe.bakeMins} mins`;
-      document.getElementById('detailTitle').textContent = recipe.title;
-      document.getElementById('detailExternalLink').href = recipe.url;
-
-      const mediaContainer = document.getElementById('detailMediaContainer');
-      if (meta.embedType === 'iframe' && meta.embedUrl) {
-        const frameHeightClass = meta.tall ? 'h-[460px] max-w-sm mx-auto' : 'aspect-video';
-        mediaContainer.innerHTML = `
-          <div class="${frameHeightClass} w-full bg-black">
-            <iframe
-              src="${escapeHtml(meta.embedUrl)}"
-              class="w-full h-full border-0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <div class="px-3 py-1.5 text-[11px] flex items-center justify-between opacity-75 border-t" style="border-color: var(--border-color);">
-            <span>Playing inside Whisked</span>
-            <span>If restricted by creator, use <strong>Open Original Link</strong> below</span>
-          </div>
-        `;
-      } else if (meta.embedType === 'video' && meta.embedUrl) {
-        mediaContainer.innerHTML = `
-          <video src="${escapeHtml(meta.embedUrl)}" controls playsinline class="w-full max-h-96 bg-black"></video>
-        `;
-      } else {
-        mediaContainer.innerHTML = `
-          <div class="w-full h-[380px] bg-white">
-            <iframe
-              src="${escapeHtml(meta.embedUrl || recipe.url)}"
-              class="w-full h-full border-0"
-              allow="autoplay; fullscreen; picture-in-picture"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <div class="px-3 py-1.5 text-[11px] flex items-center justify-between opacity-75 border-t" style="border-color: var(--border-color);">
-            <span>Embedded ${escapeHtml(meta.platform)} Player</span>
-            <a href="${escapeHtml(recipe.url)}" target="_blank" rel="noopener noreferrer" class="underline font-bold" style="color: var(--primary-color);">Open externally if blocked</a>
-          </div>
-        `;
-      }
-
-      renderDetailChecklist(recipe);
-
-      document.getElementById('detailStartTimerBtn').onclick = () => {
-        addQuickTimer(recipe.title, recipe.bakeMins);
-        closeDetailModal();
-      };
-      document.getElementById('detailRemindBtn').onclick = () => {
-        closeDetailModal();
-        openScheduleModal(recipe.id);
-      };
-
-      document.getElementById('detailModal').classList.remove('hidden');
+    function openAddRecipeModal() {
+      document.getElementById('addRecipeForm').reset();
+      draftRecipeList = [];
+      renderDraftRecipeList();
+      document.getElementById('addRecipeModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('recipeUrlInput').focus(), 60);
     }
 
-    function renderDetailChecklist(recipe) {
-      const checklistEl = document.getElementById('detailChecklist');
-      const lines = (recipe.notes || '')
-        .split('\n')
-        .map(l => l.trim())
-        .filter(Boolean);
+    function closeAddRecipeModal() {
+      document.getElementById('addRecipeModal').classList.add('hidden');
+    }
 
-      if (lines.length === 0) {
-        checklistEl.innerHTML = `<p class="text-xs opacity-70 italic">No ingredients or notes added yet. Click Edit on the recipe card to add your checklist!</p>`;
+    function addDraftRecipeListItem() {
+      const input = document.getElementById('newRecipeListItemInput');
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+      draftRecipeList.push(text);
+      input.value = '';
+      renderDraftRecipeList();
+      input.focus();
+    }
+
+    function removeDraftRecipeListItem(index) {
+      draftRecipeList.splice(index, 1);
+      renderDraftRecipeList();
+    }
+
+    function moveDraftRecipeListItem(index, direction) {
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= draftRecipeList.length) return;
+      const temp = draftRecipeList[index];
+      draftRecipeList[index] = draftRecipeList[targetIndex];
+      draftRecipeList[targetIndex] = temp;
+      renderDraftRecipeList();
+    }
+
+    function renderDraftRecipeList() {
+      const container = document.getElementById('draftRecipeListContainer');
+      const badge = document.getElementById('draftListCountBadge');
+      if (!container) return;
+
+      if (badge) {
+        badge.textContent = `${draftRecipeList.length} ${draftRecipeList.length === 1 ? 'item' : 'items'}`;
+      }
+
+      if (draftRecipeList.length === 0) {
+        container.innerHTML = `
+          <div class="text-xs opacity-60 italic py-2 px-3 rounded-xl border border-dashed text-center"
+            style="border-color: var(--border-color); background-color: var(--card-color);">
+            No ingredients or steps added yet. Type above and press Add (or Enter).
+          </div>
+        `;
         return;
       }
 
-      const checkedSet = new Set(recipe.checkedItems || []);
-      checklistEl.innerHTML = lines.map((line, idx) => {
-        const isChecked = checkedSet.has(idx);
+      container.innerHTML = draftRecipeList.map((item, idx) => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs font-semibold"
+          style="background-color: var(--card-color); border-color: var(--border-color);">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold shrink-0"
+              style="background-color: var(--bg-color); color: var(--primary-color);">
+              ${idx + 1}
+            </span>
+            <span class="truncate">${escapeHtml(item)}</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="moveDraftRecipeListItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}
+              title="Move up"
+              class="w-6 h-6 rounded-lg flex items-center justify-center hover:opacity-80 disabled:opacity-25 transition"
+              style="background-color: var(--bg-color);">
+              <i class="fa-solid fa-chevron-up text-[10px]"></i>
+            </button>
+            <button type="button" onclick="moveDraftRecipeListItem(${idx}, 1)" ${idx === draftRecipeList.length - 1 ? 'disabled' : ''}
+              title="Move down"
+              class="w-6 h-6 rounded-lg flex items-center justify-center hover:opacity-80 disabled:opacity-25 transition"
+              style="background-color: var(--bg-color);">
+              <i class="fa-solid fa-chevron-down text-[10px]"></i>
+            </button>
+            <button type="button" onclick="removeDraftRecipeListItem(${idx})"
+              title="Remove item"
+              class="w-6 h-6 rounded-lg flex items-center justify-center text-rose-500 hover:bg-rose-50 transition">
+              <i class="fa-solid fa-trash-can text-[10px]"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleSaveRecipe(event) {
+      event.preventDefault();
+      let url = document.getElementById('recipeUrlInput').value.trim();
+      const title = document.getElementById('recipeTitleInput').value.trim();
+      const category = document.getElementById('recipeCategoryInput').value;
+      const bakeMins = Math.max(1, parseInt(document.getElementById('recipeTimeInput').value, 10) || 20);
+      const diffEl = document.querySelector('input[name="recipeDifficulty"]:checked');
+      const difficulty = diffEl ? diffEl.value : 'Beginner';
+
+      const pendingInput = document.getElementById('newRecipeListItemInput');
+      if (pendingInput && pendingInput.value.trim()) {
+        draftRecipeList.push(pendingInput.value.trim());
+        pendingInput.value = '';
+      }
+      const notes = draftRecipeList.join('\n');
+
+      if (!url || !title) return;
+      if (!/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+      }
+
+      const newRecipe = {
+        id: 'rec_' + Date.now(),
+        title,
+        url,
+        category,
+        difficulty,
+        bakeMins,
+        notes,
+        checkedItems: []
+      };
+
+      recipes.unshift(newRecipe);
+      saveState();
+      closeAddRecipeModal();
+      renderRecipes();
+      showToast('🧁 Recipe & checklist saved to Whisked!');
+    }
+
+    function deleteRecipe(id) {
+      recipes = recipes.filter(r => r.id !== id);
+      saveState();
+      renderRecipes();
+      showToast('Recipe removed.');
+    }
+
+    // =========================================================
+    // 6. RECIPE PREVIEW MODAL (WATCH / STEPS + CHECKLIST)
+    // =========================================================
+    function openRecipeDetailModal(id) {
+      const recipe = recipes.find(r => r.id === id);
+      if (!recipe) return;
+      activeDetailRecipe = recipe;
+      activeDetailMode = 'embed';
+
+      const parsed = parseVideoLink(recipe.url);
+      document.getElementById('detailMetaBadge').innerHTML =
+        `<i class="${parsed.icon} mr-1"></i> ${escapeHtml(parsed.platform)} • ${escapeHtml(recipe.category)} • ${recipe.bakeMins} mins`;
+      document.getElementById('detailTitle').textContent = recipe.title;
+      document.getElementById('detailUrlText').textContent = recipe.url;
+      document.getElementById('detailOpenExternalBtn').href = recipe.url;
+
+      renderDetailPlayer();
+      renderDetailChecklist();
+      document.getElementById('recipeDetailModal').classList.remove('hidden');
+    }
+
+    function closeRecipeDetailModal() {
+      document.getElementById('recipeDetailModal').classList.add('hidden');
+      document.getElementById('detailPlayerContainer').innerHTML = '';
+      activeDetailRecipe = null;
+    }
+
+    function switchDetailPlayerMode(mode) {
+      activeDetailMode = mode;
+      renderDetailPlayer();
+    }
+
+    function renderDetailPlayer() {
+      if (!activeDetailRecipe) return;
+      const parsed = parseVideoLink(activeDetailRecipe.url);
+      const container = document.getElementById('detailPlayerContainer');
+
+      const embedBtn = document.getElementById('playerModeEmbedBtn');
+      const fullBtn = document.getElementById('playerModeFullBtn');
+      if (activeDetailMode === 'embed') {
+        embedBtn.className = 'px-3 py-1 rounded-full text-xs font-extrabold text-white brand-gradient';
+        fullBtn.className = 'px-3 py-1 rounded-full text-xs font-extrabold opacity-75 hover:opacity-100';
+      } else {
+        fullBtn.className = 'px-3 py-1 rounded-full text-xs font-extrabold text-white brand-gradient';
+        embedBtn.className = 'px-3 py-1 rounded-full text-xs font-extrabold opacity-75 hover:opacity-100';
+      }
+
+      if (parsed.isDirectVideo) {
+        container.innerHTML = `
+          <video src="${escapeHtml(parsed.fullUrl)}" controls playsinline class="w-full h-full object-contain"></video>
+        `;
+        return;
+      }
+
+      const targetSrc = activeDetailMode === 'full' ? parsed.fullUrl : parsed.embedUrl;
+      // Note: referrerpolicy="origin" ensures YouTube & all embed players receive a valid Referer (preventing Error 153)
+      container.innerHTML = `
+        <iframe src="${escapeHtml(targetSrc)}"
+          class="w-full h-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+          allowfullscreen
+          referrerpolicy="origin">
+        </iframe>
+      `;
+    }
+
+    function renderDetailChecklist() {
+      if (!activeDetailRecipe) return;
+      const container = document.getElementById('detailChecklistContainer');
+      const items = (activeDetailRecipe.notes || '').split('\n').map(s => s.trim()).filter(Boolean);
+      const checked = new Set(activeDetailRecipe.checkedItems || []);
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <p class="text-xs opacity-65 italic py-2">No ingredients or steps yet — add one below!</p>
+        `;
+        return;
+      }
+
+      container.innerHTML = items.map((item, idx) => {
+        const isDone = checked.has(idx);
         return `
-          <label class="flex items-start gap-2.5 p-2 rounded-xl cursor-pointer transition hover:opacity-90"
-            style="background-color: var(--card-color);">
-            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleChecklistItem('${recipe.id}', ${idx})"
-              class="mt-0.5 w-4 h-4 rounded accent-pink-600 cursor-pointer shrink-0" />
-            <span class="${isChecked ? 'line-through opacity-50' : 'font-medium'}">${escapeHtml(line)}</span>
-          </label>
+          <div onclick="toggleChecklistItem(${idx})"
+            class="cursor-pointer flex items-center gap-3 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition select-none"
+            style="background-color: var(--card-color); border-color: var(--border-color);">
+            <span class="w-5 h-5 rounded-md flex items-center justify-center text-white text-xs shrink-0 transition"
+              style="${isDone ? 'background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));' : 'border: 1.5px solid var(--border-color);'}">
+              ${isDone ? '<i class="fa-solid fa-check"></i>' : ''}
+            </span>
+            <span class="${isDone ? 'line-through opacity-50' : ''}">${escapeHtml(item)}</span>
+          </div>
         `;
       }).join('');
     }
 
-    function toggleChecklistItem(recipeId, itemIdx) {
-      const recipe = recipes.find(r => r.id === recipeId);
+    function toggleChecklistItem(idx) {
+      if (!activeDetailRecipe) return;
+      const set = new Set(activeDetailRecipe.checkedItems || []);
+      if (set.has(idx)) set.delete(idx);
+      else set.add(idx);
+      activeDetailRecipe.checkedItems = Array.from(set);
+      saveState();
+      renderDetailChecklist();
+      renderRecipes();
+    }
+
+    function addItemToActiveRecipe() {
+      if (!activeDetailRecipe) return;
+      const input = document.getElementById('detailQuickAddItemInput');
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
+      const existing = (activeDetailRecipe.notes || '').split('\n').map(s => s.trim()).filter(Boolean);
+      existing.push(val);
+      activeDetailRecipe.notes = existing.join('\n');
+      input.value = '';
+      saveState();
+      renderDetailChecklist();
+      renderRecipes();
+    }
+
+    async function copyActiveRecipeLink() {
+      if (!activeDetailRecipe) return;
+      const url = activeDetailRecipe.url;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(url);
+          showToast('📋 Recipe video link copied!');
+          return;
+        }
+      } catch (e) {}
+
+      // Fallback for iFrame / Electron environments
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = url;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('📋 Recipe video link copied!');
+      } catch (e) {
+        showToast('Link: ' + url);
+      }
+    }
+
+    function startTimerFromActiveRecipe() {
+      if (!activeDetailRecipe) return;
+      createTimer(activeDetailRecipe.title, activeDetailRecipe.bakeMins * 60, 'countdown');
+      closeRecipeDetailModal();
+    }
+
+    function quickStartRecipeTimer(id) {
+      const recipe = recipes.find(r => r.id === id);
       if (!recipe) return;
-      const set = new Set(recipe.checkedItems || []);
-      if (set.has(itemIdx)) set.delete(itemIdx);
-      else set.add(itemIdx);
-      recipe.checkedItems = Array.from(set);
-      saveRecipesToStorage();
-      renderDetailChecklist(recipe);
+      createTimer(recipe.title, recipe.bakeMins * 60, 'countdown');
     }
 
-    function closeDetailModal() {
-      document.getElementById('detailModal').classList.add('hidden');
-      document.getElementById('detailMediaContainer').innerHTML = '';
-    }
-
-    // =========================================================================
-    // BAKING MULTI-TIMERS
-    // =========================================================================
-    function addQuickTimer(label, minutes) {
-      const totalSec = Math.max(1, Math.round(minutes * 60));
-      timers.unshift({
-        id: 'tmr_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-        label,
-        totalSec,
-        remainingSec: totalSec,
-        running: true,
-        ringing: false
-      });
-      saveTimersToStorage();
-      renderTimers();
-      showToast(`⏱️ Started "${label}" timer!`);
-    }
-
-    function handleCreateTimer(event) {
+    // =========================================================
+    // 7. BAKING TIMERS & START-TIME REMINDERS
+    // =========================================================
+    function handleAddCountdownTimer(event) {
       event.preventDefault();
-      const label = document.getElementById('timerLabelInput').value.trim() || 'Baking Timer';
-      const mins = Math.max(0, parseInt(document.getElementById('timerMinInput').value, 10) || 0);
-      const secs = Math.max(0, parseInt(document.getElementById('timerSecInput').value, 10) || 0);
-      const totalSec = Math.max(1, mins * 60 + secs);
+      const label = document.getElementById('timerLabelInput').value.trim();
+      const mins = Math.max(0, parseInt(document.getElementById('timerMinsInput').value, 10) || 0);
+      const secs = Math.max(0, parseInt(document.getElementById('timerSecsInput').value, 10) || 0);
+      const totalSeconds = mins * 60 + secs;
+      if (!label || totalSeconds <= 0) return;
 
-      timers.unshift({
-        id: 'tmr_' + Date.now(),
-        label,
-        totalSec,
-        remainingSec: totalSec,
-        running: true,
-        ringing: false
-      });
+      createTimer(label, totalSeconds, 'countdown');
       document.getElementById('timerLabelInput').value = '';
-      saveTimersToStorage();
-      renderTimers();
-      showToast(`⏱️ Timer "${label}" started!`);
     }
 
-    function toggleTimerRunning(id) {
+    function handleAddStartTimeReminder(event) {
+      event.preventDefault();
+      const label = document.getElementById('reminderLabelInput').value.trim();
+      const timeVal = document.getElementById('reminderTimeInput').value;
+      if (!label || !timeVal) return;
+
+      const [hh, mm] = timeVal.split(':').map(Number);
+      const now = new Date();
+      const target = new Date();
+      target.setHours(hh, mm, 0, 0);
+      if (target <= now) target.setDate(target.getDate() + 1);
+
+      const diffSecs = Math.max(1, Math.round((target - now) / 1000));
+      createTimer(`Start: ${label} (${timeVal})`, diffSecs, 'reminder');
+      document.getElementById('reminderLabelInput').value = '';
+    }
+
+    function createTimer(label, totalSeconds, kind) {
+      timers.unshift({
+        id: 'tmr_' + Date.now() + Math.random().toString(16).slice(2, 6),
+        label,
+        totalSeconds,
+        remainingSeconds: totalSeconds,
+        running: true,
+        finished: false,
+        kind
+      });
+      renderTimers();
+      showToast(`⏱️ Started "${label}"!`);
+    }
+
+    function tickTimers() {
+      let changed = false;
+      timers.forEach(t => {
+        if (t.running && !t.finished) {
+          t.remainingSeconds -= 1;
+          changed = true;
+          if (t.remainingSeconds <= 0) {
+            t.remainingSeconds = 0;
+            t.running = false;
+            t.finished = true;
+            triggerAlarmForTimer(t);
+          }
+        }
+      });
+      if (changed) renderTimers();
+    }
+
+    function toggleTimerPause(id) {
       const t = timers.find(item => item.id === id);
-      if (!t) return;
-      if (t.ringing) {
-        stopAllAudioAndAlarms(true);
-        return;
-      }
-      if (t.remainingSec <= 0) {
-        t.remainingSec = t.totalSec;
-      }
+      if (!t || t.finished) return;
       t.running = !t.running;
-      saveTimersToStorage();
       renderTimers();
     }
 
     function resetTimer(id) {
       const t = timers.find(item => item.id === id);
       if (!t) return;
-      if (t.ringing) stopAllAudioAndAlarms(true);
-      t.remainingSec = t.totalSec;
+      t.remainingSeconds = t.totalSeconds;
       t.running = false;
-      t.ringing = false;
-      saveTimersToStorage();
+      t.finished = false;
+      ringingTimerIds.delete(id);
+      if (ringingTimerIds.size === 0) stopAllAudioAndAlarms();
       renderTimers();
     }
 
-    function deleteTimer(id) {
-      const t = timers.find(item => item.id === id);
-      if (t && t.ringing) stopAllAudioAndAlarms(true);
+    function removeTimer(id) {
       timers = timers.filter(item => item.id !== id);
-      saveTimersToStorage();
+      ringingTimerIds.delete(id);
+      if (ringingTimerIds.size === 0) stopAllAudioAndAlarms();
       renderTimers();
     }
 
-    function tickTimers() {
-      let changed = false;
-      timers.forEach(t => {
-        if (t.running && t.remainingSec > 0) {
-          t.remainingSec -= 1;
-          changed = true;
-          if (t.remainingSec <= 0) {
-            t.remainingSec = 0;
-            t.running = false;
-            t.ringing = true;
-            triggerAlert(`Timer Done: ${t.label}`, `Your "${t.label}" baking timer has finished!`);
-          }
-        }
-      });
-      if (changed) {
-        saveTimersToStorage();
-        renderTimers();
+    function formatTime(secs) {
+      const h = Math.floor(secs / 3600);
+      const m = Math.floor((secs % 3600) / 60);
+      const s = secs % 60;
+      if (h > 0) {
+        return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
       }
-    }
-
-    function formatClock(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
     function renderTimers() {
-      const container = document.getElementById('timersContainer');
+      const list = document.getElementById('timersList');
       if (timers.length === 0) {
-        container.innerHTML = `
-          <div class="col-span-full text-center py-4 text-xs sm:text-sm opacity-70">
-            No active timers. Use Quick Add above or create a custom timer!
+        list.innerHTML = `
+          <div class="text-center py-5 px-3 rounded-2xl border border-dashed text-xs opacity-65"
+            style="border-color: var(--border-color); background-color: var(--bg-color);">
+            No active timers yet. Start a countdown or click the stopwatch on any recipe!
           </div>
         `;
         return;
       }
 
-      container.innerHTML = timers.map(t => {
-        const pct = t.totalSec > 0 ? Math.round(((t.totalSec - t.remainingSec) / t.totalSec) * 100) : 100;
-        const ringingStyle = t.ringing ? 'border-color: #E11D48; box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.25);' : 'border-color: var(--border-color);';
-
+      list.innerHTML = timers.map(t => {
+        const pct = t.totalSeconds > 0 ? Math.max(0, Math.min(100, (t.remainingSeconds / t.totalSeconds) * 100)) : 0;
         return `
-          <div class="rounded-2xl border-2 p-4 flex flex-col justify-between gap-3 transition"
-            style="background-color: var(--bg-color); ${ringingStyle}">
-            <div class="flex items-start justify-between gap-2">
+          <div class="p-3.5 rounded-2xl border space-y-2 transition ${t.finished ? 'alarm-ringing bg-rose-50' : ''}"
+            style="${t.finished ? '' : 'background-color: var(--bg-color); border-color: var(--border-color);'}">
+            <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="font-bold text-sm truncate">${escapeHtml(t.label)}</div>
-                <div class="text-[11px] opacity-70">${t.ringing ? '🔔 Time is up!' : t.running ? 'Counting down...' : 'Paused'}</div>
+                <p class="text-xs font-extrabold truncate">${escapeHtml(t.label)}</p>
+                <p class="text-xl font-extrabold tracking-tight" style="color: ${t.finished ? '#e11d48' : 'var(--primary-color)'};">
+                  ${t.finished ? 'TIME IS UP!' : formatTime(t.remainingSeconds)}
+                </p>
               </div>
-              <button onclick="deleteTimer('${t.id}')" class="opacity-60 hover:opacity-100 p-1" title="Remove timer">
-                <i class="fa-solid fa-xmark text-xs"></i>
-              </button>
-            </div>
-
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-2xl sm:text-3xl font-extrabold tracking-tight ${t.ringing ? 'text-rose-600 animate-pulse' : ''}">
-                ${formatClock(t.remainingSec)}
-              </span>
-
-              <div class="flex items-center gap-1.5">
-                ${t.ringing ? `
-                  <button onclick="stopAllAudioAndAlarms(true)"
-                    class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-white bg-rose-600 hover:bg-rose-700 transition shadow-sm flex items-center gap-1">
-                    <i class="fa-solid fa-stop"></i> STOP
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${t.finished ? `
+                  <button onclick="stopAllAudioAndAlarms()"
+                    class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold shadow">
+                    STOP
                   </button>
                 ` : `
-                  <button onclick="toggleTimerRunning('${t.id}')"
-                    class="px-3 py-1.5 rounded-xl text-xs font-bold text-white brand-gradient hover:opacity-90 transition">
+                  <button onclick="toggleTimerPause('${t.id}')"
+                    class="w-8 h-8 rounded-xl text-white brand-gradient flex items-center justify-center text-xs">
                     <i class="fa-solid ${t.running ? 'fa-pause' : 'fa-play'}"></i>
                   </button>
-                  <button onclick="resetTimer('${t.id}')"
-                    class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition"
-                    style="background-color: var(--card-color); border-color: var(--border-color);" title="Reset">
-                    <i class="fa-solid fa-rotate-left"></i>
-                  </button>
                 `}
+                <button onclick="resetTimer('${t.id}')" title="Reset"
+                  class="w-8 h-8 rounded-xl border flex items-center justify-center text-xs"
+                  style="background-color: var(--card-color); border-color: var(--border-color);">
+                  <i class="fa-solid fa-rotate-left"></i>
+                </button>
+                <button onclick="removeTimer('${t.id}')" title="Delete"
+                  class="w-8 h-8 rounded-xl border flex items-center justify-center text-xs text-rose-500"
+                  style="background-color: var(--card-color); border-color: var(--border-color);">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
               </div>
             </div>
-
-            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--soft-tint);">
-              <div class="h-full transition-all duration-500 ${t.ringing ? 'bg-rose-600' : 'brand-gradient'}" style="width: ${pct}%;"></div>
+            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background-color: var(--card-color);">
+              <div class="h-full brand-gradient transition-all duration-500" style="width: ${pct}%;"></div>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    // =========================================================================
-    // SCHEDULED "WHEN TO START" BAKE REMINDERS
-    // =========================================================================
-    function openScheduleModal(recipeId) {
-      const recipe = recipes.find(r => r.id === recipeId);
-      if (!recipe) return;
-      schedulingRecipeId = recipeId;
-      document.getElementById('scheduleRecipeName').textContent = recipe.title;
-
-      const defaultTime = new Date(Date.now() + 30 * 60000);
-      const hh = String(defaultTime.getHours()).padStart(2, '0');
-      const mm = String(defaultTime.getMinutes()).padStart(2, '0');
-      document.getElementById('customReminderTime').value = `${hh}:${mm}`;
-
-      document.getElementById('scheduleModal').classList.remove('hidden');
-    }
-
-    function closeScheduleModal() {
-      document.getElementById('scheduleModal').classList.add('hidden');
-      schedulingRecipeId = null;
-    }
-
-    function scheduleQuickOffset(minutesFromNow) {
-      const recipe = recipes.find(r => r.id === schedulingRecipeId);
-      if (!recipe) return;
-      const targetTs = Date.now() + Math.round(minutesFromNow * 60000);
-      createReminder(recipe, targetTs);
-      closeScheduleModal();
-    }
-
-    function handleCustomSchedule(event) {
-      event.preventDefault();
-      const recipe = recipes.find(r => r.id === schedulingRecipeId);
-      if (!recipe) return;
-
-      const timeStr = document.getElementById('customReminderTime').value;
-      if (!timeStr) return;
-      const [hh, mm] = timeStr.split(':').map(Number);
-      const target = new Date();
-      target.setHours(hh, mm, 0, 0);
-      if (target.getTime() <= Date.now()) {
-        target.setDate(target.getDate() + 1);
-      }
-
-      createReminder(recipe, target.getTime());
-      closeScheduleModal();
-    }
-
-    function createReminder(recipe, targetTs) {
-      reminders.push({
-        id: 'rem_' + Date.now(),
-        recipeId: recipe.id,
-        recipeTitle: recipe.title,
-        targetTs,
-        triggered: false
-      });
-      saveRemindersToStorage();
-      renderReminders();
-      const timeFormatted = new Date(targetTs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      showToast(`🔔 Reminder set for ${timeFormatted}!`);
-    }
-
-    function deleteReminder(id) {
-      reminders = reminders.filter(r => r.id !== id);
-      saveRemindersToStorage();
-      renderReminders();
-    }
-
-    function checkReminders() {
-      const now = Date.now();
-      let updated = false;
-
-      reminders.forEach(rem => {
-        if (!rem.triggered && now >= rem.targetTs) {
-          rem.triggered = true;
-          updated = true;
-          triggerAlert(`Time to Start Baking!`, `Get your ingredients ready for "${rem.recipeTitle}"!`);
-        }
-      });
-
-      if (updated) {
-        reminders = reminders.filter(r => !r.triggered);
-        saveRemindersToStorage();
-      }
-      if (reminders.length > 0) {
-        renderReminders();
+    // =========================================================
+    // 8. NOTIFICATIONS & REALISTIC WHISK SOUNDS
+    // =========================================================
+    function checkNotificationBanner() {
+      if (!('Notification' in window)) return;
+      if (Notification.permission === 'default') {
+        document.getElementById('notifBanner').classList.remove('hidden');
       }
     }
 
-    function renderReminders() {
-      const section = document.getElementById('remindersSection');
-      const list = document.getElementById('remindersList');
-
-      if (reminders.length === 0) {
-        section.classList.add('hidden');
+    async function requestNotifPermission() {
+      if (!('Notification' in window)) {
+        showToast('Browser notifications are not supported on this device.');
         return;
       }
-
-      section.classList.remove('hidden');
-      list.innerHTML = reminders.map(rem => {
-        const diffSec = Math.max(0, Math.ceil((rem.targetTs - Date.now()) / 1000));
-        const timeStr = new Date(rem.targetTs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-        return `
-          <div class="theme-surface border rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-sm">
-            <div class="min-w-0">
-              <div class="font-bold text-sm truncate">${escapeHtml(rem.recipeTitle)}</div>
-              <div class="text-xs font-semibold mt-0.5" style="color: var(--primary-color);">
-                Starts at ${timeStr} <span class="opacity-75">(${formatClock(diffSec)})</span>
-              </div>
-            </div>
-            <button onclick="deleteReminder('${rem.id}')" class="p-2 rounded-xl opacity-70 hover:opacity-100" title="Cancel reminder">
-              <i class="fa-solid fa-xmark"></i>
-            </button>
-          </div>
-        `;
-      }).join('');
+      const res = await Notification.requestPermission();
+      document.getElementById('notifBanner').classList.add('hidden');
+      if (res === 'granted') {
+        showToast('🔔 Baking notifications enabled!');
+      }
     }
 
-    // =========================================================================
-    // SUBTLE TOAST HELPER
-    // =========================================================================
-    let toastTimeout = null;
-    function showToast(msg) {
-      const el = document.getElementById('toastMsg');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        el.classList.add('hidden');
-      }, 3000);
+    function dismissNotifBanner() {
+      document.getElementById('notifBanner').classList.add('hidden');
+    }
+
+    function sendSystemNotification(title, body) {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body });
+        } catch (e) {}
+      }
+    }
+
+    function triggerTestAlert() {
+      document.getElementById('ringingBannerTitle').textContent = 'Test Baking Alert!';
+      document.getElementById('ringingBannerSub').textContent = `Playing ${whiskSoundMode === 'electric' ? 'Electric Mixer' : 'Manual Whisk'} alarm sound.`;
+      document.getElementById('ringingBanner').classList.remove('hidden');
+      isRinging = true;
+      startWhiskAlarmLoop();
+      sendSystemNotification('🧁 Whisked Test Alert', 'Your baking timer notification & whisk sound are working!');
+    }
+
+    function triggerAlarmForTimer(timer) {
+      ringingTimerIds.add(timer.id);
+      isRinging = true;
+      document.getElementById('ringingBannerTitle').textContent = `⏰ ${timer.label}`;
+      document.getElementById('ringingBannerSub').textContent = 'Your baking timer is done! Click STOP ALARM to silence.';
+      document.getElementById('ringingBanner').classList.remove('hidden');
+      startWhiskAlarmLoop();
+      sendSystemNotification(`⏰ Whisked: ${timer.label}`, 'Time is up! Check your baking.');
+    }
+
+    function setWhiskSoundMode(mode) {
+      whiskSoundMode = mode;
+      saveState();
+      const manualBtn = document.getElementById('soundBtnManual');
+      const electricBtn = document.getElementById('soundBtnElectric');
+      if (mode === 'manual') {
+        manualBtn.className = 'py-2 px-3 rounded-xl text-xs font-extrabold text-white brand-gradient flex items-center justify-center gap-1.5 transition shadow-sm';
+        electricBtn.className = 'py-2 px-3 rounded-xl border text-xs font-extrabold flex items-center justify-center gap-1.5 transition opacity-80';
+        electricBtn.style.backgroundColor = 'var(--card-color)';
+        electricBtn.style.borderColor = 'var(--border-color)';
+      } else {
+        electricBtn.className = 'py-2 px-3 rounded-xl text-xs font-extrabold text-white brand-gradient flex items-center justify-center gap-1.5 transition shadow-sm';
+        manualBtn.className = 'py-2 px-3 rounded-xl border text-xs font-extrabold flex items-center justify-center gap-1.5 transition opacity-80';
+        manualBtn.style.backgroundColor = 'var(--card-color)';
+        manualBtn.style.borderColor = 'var(--border-color)';
+      }
+    }
+
+    function onYouTubeIframeAPIReady() {
+      try {
+        ytElectricWhiskPlayer = new YT.Player('ytElectricWhiskDiv', {
+          height: '10',
+          width: '10',
+          videoId: 'Vmc_7JadlTU',
+          host: 'https://www.youtube-nocookie.com',
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 1,
+            playlist: 'Vmc_7JadlTU',
+            playsinline: 1,
+            origin: window.location.origin
+          },
+          events: {
+            onReady: () => { ytPlayerReady = true; }
+          }
+        });
+      } catch (e) {}
+    }
+
+    function previewWhiskSound() {
+      stopWebAudioNodes();
+      if (whiskSoundMode === 'electric') {
+        playElectricWhiskSound(3.5);
+      } else {
+        playManualWhiskSound(3.5);
+      }
+    }
+
+    function startWhiskAlarmLoop() {
+      stopWebAudioNodes();
+      if (whiskSoundMode === 'electric') {
+        playElectricWhiskSound(30);
+      } else {
+        playManualWhiskSound(30);
+      }
+    }
+
+    function stopWebAudioNodes() {
+      activeAudioNodes.forEach(node => {
+        try {
+          if (node.stop) node.stop();
+          if (node.disconnect) node.disconnect();
+        } catch (e) {}
+      });
+      activeAudioNodes = [];
+
+      if (ytElectricWhiskPlayer && ytPlayerReady) {
+        try {
+          ytElectricWhiskPlayer.pauseVideo();
+          ytElectricWhiskPlayer.seekTo(0);
+        } catch (e) {}
+      }
+    }
+
+    function stopAllAudioAndAlarms() {
+      isRinging = false;
+      ringingTimerIds.clear();
+      timers.forEach(t => { t.finished = false; });
+      document.getElementById('ringingBanner').classList.add('hidden');
+      stopWebAudioNodes();
+      renderTimers();
+    }
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // Realistic Manual Hand Whisk in Mixing Bowl (Batter Swish + Stainless Wire Clinks)
+    function playManualWhiskSound(durationSec = 4) {
+      const ctx = ensureAudioContext();
+      const now = ctx.currentTime;
+      const sampleRate = ctx.sampleRate;
+      const length = Math.floor(sampleRate * durationSec);
+      const buffer = ctx.createBuffer(1, length, sampleRate);
+      const data = buffer.getChannelData(0);
+
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < length; i++) {
+        const t = i / sampleRate;
+        const white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.950 * b2 + white * 0.048;
+        const strokeEnv = Math.pow(0.5 + 0.5 * Math.sin(2 * Math.PI * 3.2 * t), 2.2);
+        data[i] = (b0 + b1 + b2) * strokeEnv * 0.65;
+      }
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(680, now);
+      filter.Q.setValueAtTime(1.4, now);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.9, now);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start(now);
+      activeAudioNodes.push(noise, filter, gain);
+
+      const strokePeriod = 1 / 3.2;
+      for (let t = 0.08; t < durationSec; t += strokePeriod) {
+        const osc = ctx.createOscillator();
+        const clinkGain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(2650 + Math.random() * 500, now + t);
+        clinkGain.gain.setValueAtTime(0.0001, now + t);
+        clinkGain.gain.exponentialRampToValueAtTime(0.06, now + t + 0.004);
+        clinkGain.gain.exponentialRampToValueAtTime(0.0001, now + t + 0.035);
+        osc.connect(clinkGain);
+        clinkGain.connect(ctx.destination);
+        osc.start(now + t);
+        osc.stop(now + t + 0.04);
+        activeAudioNodes.push(osc, clinkGain);
+      }
+    }
+
+    // Electric Hand Mixer Sound (YouTube Vmc_7JadlTU + Automated Blender-Whisk Synth)
+    function playElectricWhiskSound(durationSec = 4) {
+      if (ytElectricWhiskPlayer && ytPlayerReady) {
+        try {
+          ytElectricWhiskPlayer.seekTo(0);
+          ytElectricWhiskPlayer.playVideo();
+        } catch (e) {}
+      }
+
+      const ctx = ensureAudioContext();
+      const now = ctx.currentTime;
+
+      const motorOsc = ctx.createOscillator();
+      motorOsc.type = 'sawtooth';
+      motorOsc.frequency.setValueAtTime(192, now);
+
+      const gearOsc = ctx.createOscillator();
+      gearOsc.type = 'triangle';
+      gearOsc.frequency.setValueAtTime(576, now);
+
+      const lfo = ctx.createOscillator();
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(34, now);
+
+      const lfoGain = ctx.createGain();
+      lfoGain.gain.setValueAtTime(18, now);
+      lfo.connect(lfoGain);
+      lfoGain.connect(motorOsc.frequency);
+
+      const bandpass = ctx.createBiquadFilter();
+      bandpass.type = 'bandpass';
+      bandpass.frequency.setValueAtTime(980, now);
+      bandpass.Q.setValueAtTime(1.8, now);
+
+      const masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(0.16, now);
+
+      motorOsc.connect(bandpass);
+      gearOsc.connect(bandpass);
+      bandpass.connect(masterGain);
+      masterGain.connect(ctx.destination);
+
+      motorOsc.start(now);
+      gearOsc.start(now);
+      lfo.start(now);
+
+      motorOsc.stop(now + durationSec);
+      gearOsc.stop(now + durationSec);
+      lfo.stop(now + durationSec);
+
+      activeAudioNodes.push(motorOsc, gearOsc, lfo, lfoGain, bandpass, masterGain);
     }
   </script>
 </body>
