@@ -1,4 +1,4 @@
-name: Build & Release Windows EXE & Android APK
+name: Build Whisked Windows & Android
 
 on:
   push:
@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 jobs:
-  build-windows-exe:
+  build-windows:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
@@ -18,23 +18,21 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '20'
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build Windows .exe installer
+      - name: Build Windows Installer (.exe)
         run: npm run build:win
 
       - name: Upload Windows .exe to staging
         uses: actions/upload-artifact@v4
         with:
-          name: windows-exe-stage
-          path: |
-            dist/*.exe
-            !dist/__uninstaller*.exe
+          name: windows-exe
+          path: dist/*.exe
 
-  build-android-apk:
+  build-android:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -43,24 +41,34 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '20'
 
-      - name: Setup Java 17 (Required for Android)
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Initialize Capacitor & Android Project
+      - name: Initialize Capacitor Android Project
         run: |
-          npx cap init "Whisked" "com.whisked.bakingapp" --web-dir="www"
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.whisked.app",
+            "appName": "Whisked",
+            "webDir": "www",
+            "server": {
+              "androidScheme": "https",
+              "hostname": "whisked.app",
+              "allowNavigation": ["*"]
+            }
+          }
+          EOF
           npx cap add android
           npx cap sync android
 
-      - name: Build Debug APK
+      - name: Build Android APK
         run: |
           cd android
           chmod +x gradlew
@@ -70,28 +78,31 @@ jobs:
       - name: Upload Android .apk to staging
         uses: actions/upload-artifact@v4
         with:
-          name: android-apk-stage
+          name: android-apk
           path: Whisked-Android.apk
 
   publish-release:
-    needs: [build-windows-exe, build-android-apk]
+    needs: [build-windows, build-android]
     runs-on: ubuntu-latest
     steps:
-      - name: Download staged installers
+      - name: Download Windows .exe
         uses: actions/download-artifact@v4
         with:
+          name: windows-exe
           path: release-files
-          merge-multiple: true
 
-      - name: Publish Direct .exe & .apk to GitHub Releases
+      - name: Download Android .apk
+        uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: release-files
+
+      - name: Publish to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Whisked v1.0.${{ github.run_number }}
-          body: |
-            ### 🧁 Whisked Installers
-            * **Windows PC:** Download the `.exe` installer below and double-click to install.
-            * **Android Phone/Tablet:** Download `Whisked-Android.apk` below and tap to install.
+          name: Whisked App v1.0.${{ github.run_number }}
+          body: "Latest Windows (.exe) and Android (.apk) builds of Whisked with universal video player & connected recipe checklists."
           files: |
             release-files/*.exe
-            release-files/Whisked-Android.apk
+            release-files/*.apk
