@@ -1,29 +1,29 @@
 {
   "name": "whisked",
   "version": "1.0.0",
-  "description": "Save recipe videos & bake on time",
+  "description": "Whisked - Save recipe videos & bake on time",
   "main": "main.js",
   "scripts": {
+    "start": "electron .",
     "build:win": "electron-builder --win nsis --publish never"
   },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
   "build": {
-    "appId": "com.whisked.bakingapp",
+    "appId": "com.whisked.app",
     "productName": "Whisked",
+    "directories": {
+      "output": "dist"
+    },
     "files": [
       "main.js",
       "www/**/*"
     ],
     "win": {
-      "target": "nsis"
+      "target": "nsis",
+      "artifactName": "Whisked-Setup-${version}.${ext}"
     }
-  },
-  "devDependencies": {
-    "electron": "^33.0.0",
-    "electron-builder": "^25.1.8",
-    "@capacitor/cli": "^6.1.2"
-  },
-  "dependencies": {
-    "@capacitor/core": "^6.1.2",
-    "@capacitor/android": "^6.1.2"
   }
 }
