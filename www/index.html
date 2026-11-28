@@ -2135,5 +2135,45 @@
       activeAudioNodes.push(motorOsc, gearOsc, lfo, lfoGain, bandpass, masterGain);
     }
   </script>
+  <script>
+(function () {
+  const T = { name: 'Whisked Blush', primary: '#c0649b', secondary: '#8e5aa8', bg: '#fff3ec', card: '#ffffff', text: '#4a2a55', border: '#f3cfe0' };
+  PRESET_THEMES.unshift(T);
+
+  function init() {
+    const f = document.createElement('link');
+    f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Pacifico&display=swap';
+    document.head.appendChild(f);
+    const ic = document.createElement('link');
+    ic.rel = 'icon'; ic.href = 'icon.png';
+    document.head.appendChild(ic);
+    const st = document.createElement('style');
+    st.textContent = `body{background-image:radial-gradient(circle at 10% 0%,color-mix(in srgb,var(--primary-color) 14%,transparent),transparent 45%),radial-gradient(circle at 95% 8%,color-mix(in srgb,var(--secondary-color) 14%,transparent),transparent 40%);background-attachment:fixed}
+      .brand-wordmark{font-family:'Pacifico',cursive!important;font-weight:400!important;line-height:1.3!important;letter-spacing:0!important}`;
+    document.head.appendChild(st);
+
+    const logo = document.querySelector('header .w-11');
+    if (logo) {
+      logo.className = 'w-12 h-12 rounded-2xl overflow-hidden shadow-md shrink-0';
+      logo.innerHTML = '<img src="icon.png" alt="Whisked" class="w-full h-full object-cover">';
+    }
+    const h1 = document.querySelector('header h1');
+    if (h1) { h1.classList.add('brand-wordmark'); h1.classList.replace('text-2xl', 'text-3xl'); }
+
+    try {
+      if (!localStorage.getItem('whisked_blush_v1')) { localStorage.setItem('whisked_blush_v1', '1'); applyTheme(T); }
+    } catch (e) {}
+  }
+
+  window.sendSystemNotification = function (title, body) {
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try { new Notification(title, { body, icon: 'icon.png' }); } catch (e) {}
+    }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 </body>
 </html>
