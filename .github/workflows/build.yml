@@ -30,7 +30,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: windows-exe-stage
-          path: dist/Whisked-Setup-*.exe
+          path: |
+            dist/*.exe
+            !dist/__uninstaller*.exe
 
   build-android-apk:
     runs-on: ubuntu-latest
@@ -88,8 +90,8 @@ jobs:
           name: Whisked v1.0.${{ github.run_number }}
           body: |
             ### 🧁 Whisked Installers
-            * **Windows PC:** Download `Whisked-Setup-1.0.0.exe` below and double-click to install.
+            * **Windows PC:** Download the `.exe` installer below and double-click to install.
             * **Android Phone/Tablet:** Download `Whisked-Android.apk` below and tap to install.
           files: |
-            release-files/Whisked-Setup-*.exe
+            release-files/*.exe
             release-files/Whisked-Android.apk
