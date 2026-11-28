@@ -1,9 +1,12 @@
-name: Build Windows EXE & Android APK
+name: Build & Release Windows EXE & Android APK
 
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-windows-exe:
@@ -23,11 +26,11 @@ jobs:
       - name: Build Windows .exe installer
         run: npm run build:win
 
-      - name: Upload Windows .exe Artifact
+      - name: Upload Windows .exe to staging
         uses: actions/upload-artifact@v4
         with:
-          name: Whisked-Windows-Installer
-          path: dist/*.exe
+          name: windows-exe-stage
+          path: dist/Whisked-Setup-*.exe
 
   build-android-apk:
     runs-on: ubuntu-latest
@@ -60,9 +63,33 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../Whisked-Android.apk
 
-      - name: Upload Android .apk Artifact
+      - name: Upload Android .apk to staging
         uses: actions/upload-artifact@v4
         with:
-          name: Whisked-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: android-apk-stage
+          path: Whisked-Android.apk
+
+  publish-release:
+    needs: [build-windows-exe, build-android-apk]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download staged installers
+        uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+
+      - name: Publish Direct .exe & .apk to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Whisked v1.0.${{ github.run_number }}
+          body: |
+            ### 🧁 Whisked Installers
+            * **Windows PC:** Download `Whisked-Setup-1.0.0.exe` below and double-click to install.
+            * **Android Phone/Tablet:** Download `Whisked-Android.apk` below and tap to install.
+          files: |
+            release-files/Whisked-Setup-*.exe
+            release-files/Whisked-Android.apk
