@@ -2431,5 +2431,139 @@
   else init();
 })();
 </script>
+  <script>
+(function () {
+  const SUPABASE_URL = 'PASTE_YOUR_PROJECT_URL_HERE';
+  const SUPABASE_KEY = 'sb_publishable_wGzQRgJq6ydEjVZLdB7O9g_oR_5ur4l';
+  const $ = (id) => document.getElementById(id), GK = 'whisked_grocery_v1', SK = 'whisked_sync_v1';
+  let sb = null, user = null, last = '', busy = false, status = '';
+  const ls = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const snap = () => ({ v: 1, recipes, grocery: ls(GK) || { items: [], remindAt: null }, theme: currentTheme });
+  const setStatus = (t) => { status = t; const e = $('acctStatus'); if (e) e.textContent = t; };
+  const msg = (t) => { const e = $('acctMsg'); if (e) e.textContent = t || ''; };
+
+  async function push() {
+    if (!sb || !user || busy) return;
+    const s = JSON.stringify(snap());
+    if (s === last) return;
+    busy = true; setStatus('☁ Syncing…');
+    const { data, error } = await sb.from('whisked_data')
+      .upsert({ user_id: user.id, data: JSON.parse(s), updated_at: new Date().toISOString() })
+      .select('updated_at').single();
+    busy = false;
+    if (error) { setStatus('⚠ Offline. Will retry'); return; }
+    last = s;
+    localStorage.setItem(SK, JSON.stringify({ uid: user.id, at: data.updated_at }));
+    setStatus('☁ Synced');
+  }
+
+  async function pull() {
+    setStatus('☁ Syncing…');
+    const { data: row, error } = await sb.from('whisked_data').select('data,updated_at').eq('user_id', user.id).maybeSingle();
+    if (error) { setStatus('⚠ Offline. Will retry'); return; }
+    if (!row) { await push(); return; }
+    const meta = ls(SK), same = meta && meta.uid === user.id, cloud = row.data || {};
+    if (same && new Date(row.updated_at) <= new Date(meta.at)) { await push(); return; }
+    let rec = (cloud.recipes || []).slice();
+    let gro = cloud.grocery || { items: [], remindAt: null };
+    if (!same) {  // first time on this device: merge what is here with the cloud copy
+      const ids = new Set(rec.map((r) => r.id));
+      recipes.forEach((r) => { if (!ids.has(r.id) && !/^rec_sample/.test(r.id)) rec.push(r); });
+      const lg = ls(GK) || { items: [] }, have = new Set(gro.items.map((x) => x.t.toLowerCase()));
+      lg.items.forEach((x) => { if (!have.has(x.t.toLowerCase())) gro.items.push(x); });
+      gro.remindAt = gro.remindAt || lg.remindAt || null;
+    }
+    const next = { v: 1, recipes: rec, grocery: gro, theme: cloud.theme || currentTheme };
+    const changed = JSON.stringify(next) !== JSON.stringify(snap());
+    localStorage.setItem(SK, JSON.stringify({ uid: user.id, at: row.updated_at }));
+    if (!changed) { last = JSON.stringify(snap()); setStatus('☁ Synced'); return; }
+    recipes = rec; saveState();
+    localStorage.setItem(GK, JSON.stringify(gro));
+    if (cloud.theme) applyTheme(cloud.theme);
+    showToast('☁ Your recipes are loaded');
+    setTimeout(() => location.reload(), 700);
+  }
+
+  /* ---------- sign-in window ---------- */
+  function paint() {
+    const b = $('acctBtn');
+    if (b) b.innerHTML = user ? '☁ ' + escapeHtml(user.email.split('@')[0]) : '👤 Log in';
+  }
+  function render() {
+    let m = $('acctModal');
+    if (!m) {
+      m = document.createElement('div'); m.id = 'acctModal';
+      m.className = 'hidden fixed inset-0 z-[55] bg-black/50 backdrop-blur-sm flex items-center justify-center p-4';
+      document.body.appendChild(m);
+    }
+    const inp = 'w-full px-3.5 py-2.5 rounded-2xl border text-sm font-semibold focus:outline-none';
+    const st = 'background-color:var(--bg-color);border-color:var(--border-color)';
+    const btn = 'flex-1 px-4 py-2.5 rounded-2xl text-xs font-extrabold ';
+    let body;
+    if (!sb) body = '<p class="text-sm font-semibold">Accounts are unavailable right now (offline, or setup is not finished).</p>';
+    else if (user) body = `<p class="text-sm font-bold break-all">${escapeHtml(user.email)}</p>
+      <p id="acctStatus" class="text-xs font-bold opacity-70">${status}</p>
+      <div class="flex gap-2"><button type="button" onclick="acctSync()" class="${btn}border" style="border-color:var(--border-color)">Sync now</button>
+      <button type="button" onclick="acctOut()" class="${btn}border text-rose-600" style="border-color:var(--border-color)">Sign out</button></div>`;
+    else body = `<input id="acEmail" type="email" placeholder="Email" class="${inp}" style="${st}">
+      <input id="acPass" type="password" placeholder="Password (6+ characters)" class="${inp}" style="${st}"
+        onkeydown="if(event.key==='Enter')acctIn()">
+      <div class="flex gap-2"><button type="button" onclick="acctIn()" class="${btn}text-white brand-gradient">Log in</button>
+      <button type="button" onclick="acctUp()" class="${btn}border" style="border-color:var(--border-color)">Create account</button></div>`;
+    m.innerHTML = `<div class="whisk-card w-full max-w-sm rounded-3xl p-6 space-y-3">
+      <div class="flex items-center justify-between"><h2 class="text-xl font-extrabold brand-text-gradient">${user ? 'Your account' : 'Log in / Sign up'}</h2>
+      <button type="button" onclick="acctClose()" class="w-8 h-8 rounded-full" style="background-color:var(--bg-color)"><i class="fa-solid fa-xmark"></i></button></div>
+      ${body}<p id="acctMsg" class="text-xs font-bold text-rose-600"></p></div>`;
+  }
+  const creds = () => ({ email: ($('acEmail').value || '').trim(), password: $('acPass').value || '' });
+  window.acctOpen = () => { render(); $('acctModal').classList.remove('hidden'); };
+  window.acctClose = () => $('acctModal').classList.add('hidden');
+  window.acctIn = async () => {
+    msg('Logging in…');
+    const { error } = await sb.auth.signInWithPassword(creds());
+    if (error) msg(error.message); else acctClose();
+  };
+  window.acctUp = async () => {
+    msg('Creating account…');
+    const { data, error } = await sb.auth.signUp(creds());
+    if (error) msg(error.message);
+    else if (!data.session) msg('Check your email to confirm, then log in.');
+    else acctClose();
+  };
+  window.acctOut = async () => { await push(); await sb.auth.signOut(); acctClose(); showToast('Signed out'); };
+  window.acctSync = async () => { last = ''; await push(); await pull(); };
+
+  function boot() {
+    sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    sb.auth.onAuthStateChange((ev, s) => {
+      const u = (s && s.user) || null, changed = (u && u.id) !== (user && user.id);
+      user = u; paint();
+      if ($('acctModal') && !$('acctModal').classList.contains('hidden')) render();
+      if (changed && u) setTimeout(pull, 0);
+    });
+    setInterval(push, 10000);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) push(); });
+  }
+
+  function init() {
+    const save = [...document.querySelectorAll('header button')].find((b) => /Save Video/.test(b.textContent));
+    if (save) {
+      const b = document.createElement('button');
+      b.id = 'acctBtn'; b.type = 'button'; b.onclick = () => acctOpen();
+      b.className = 'px-3.5 py-2 rounded-full border text-xs sm:text-sm font-extrabold hover:opacity-90 transition shadow-sm';
+      b.style.cssText = 'background-color:var(--card-color);border-color:var(--border-color)';
+      save.parentElement.prepend(b);
+    }
+    paint();
+    if (SUPABASE_URL.startsWith('PASTE')) return;
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.1';
+    s.onload = boot;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 </body>
 </html>
