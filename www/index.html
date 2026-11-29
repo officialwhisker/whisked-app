@@ -2175,5 +2175,76 @@
   else init();
 })();
 </script>
+  <script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  let favOnly = false;
+
+  window.toggleFav = function (id) {
+    const r = recipes.find((x) => x.id === id);
+    if (!r) return;
+    r.fav = !r.fav;
+    saveState();
+    renderRecipes();
+    showToast(r.fav ? '⭐ Added to favorites' : 'Removed from favorites');
+  };
+
+  window.toggleFavOnly = function () {
+    favOnly = !favOnly;
+    renderCategoryFilters();
+    renderRecipes();
+  };
+
+  function addPill() {
+    const bar = $('categoryFilterBar');
+    if (!bar) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.onclick = window.toggleFavOnly;
+    b.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold transition ' + (favOnly ? 'text-white brand-gradient shadow-sm' : 'border hover:opacity-85');
+    if (!favOnly) b.style.cssText = 'background-color:var(--bg-color);border-color:var(--border-color)';
+    b.textContent = '⭐ Favorites';
+    bar.appendChild(b);
+  }
+
+  function decorate() {
+    const grid = $('recipesGrid');
+    if (!grid) return;
+    const cards = [...grid.querySelectorAll('article')];
+    const fav = [], rest = [];
+    cards.forEach((card) => {
+      const open = card.querySelector('button[onclick^="openRecipeDetailModal"]');
+      if (!open) return;
+      const m = open.getAttribute('onclick').match(/'([^']+)'/);
+      const r = m && recipes.find((x) => x.id === m[1]);
+      if (!r) return;
+      const star = document.createElement('button');
+      star.type = 'button';
+      star.title = r.fav ? 'Remove from favorites' : 'Add to favorites';
+      star.className = 'w-9 h-9 rounded-2xl border flex items-center justify-center hover:opacity-85 transition';
+      star.style.cssText = 'background-color:var(--bg-color);border-color:var(--border-color);color:' + (r.fav ? '#f59e0b' : 'var(--secondary-color)');
+      star.innerHTML = '<i class="' + (r.fav ? 'fa-solid' : 'fa-regular') + ' fa-star text-xs"></i>';
+      star.onclick = () => window.toggleFav(r.id);
+      open.parentElement.insertBefore(star, open.nextSibling);
+      (r.fav ? fav : rest).push(card);
+      if (favOnly && !r.fav) card.style.display = 'none';
+    });
+    [...fav, ...rest].forEach((c) => grid.appendChild(c));
+    if (favOnly && cards.length && !fav.length) {
+      grid.insertAdjacentHTML('beforeend',
+        '<div class="whisk-card rounded-3xl p-6 text-center text-sm font-bold opacity-80">No favorites yet. Tap the ☆ on a recipe to add it.</div>');
+    }
+  }
+
+  const oldCat = window.renderCategoryFilters;
+  window.renderCategoryFilters = function () { oldCat.apply(this, arguments); addPill(); };
+  const oldRender = window.renderRecipes;
+  window.renderRecipes = function () { oldRender.apply(this, arguments); decorate(); };
+
+  function init() { renderCategoryFilters(); renderRecipes(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 </body>
 </html>
